@@ -13,3 +13,5 @@ def health():
 def query_rag(request: RAGRequest):
     return run_rag(request.question)
 
+# add RAG upload: 输入PDF，自动存入向量数据库 auto-data processing
+# postman

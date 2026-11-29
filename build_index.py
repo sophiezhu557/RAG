@@ -6,11 +6,40 @@ import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer
 from schemas import DocumentChunk
+from uuid import NAMESPACE_URL, uuid5
+
 
 DATA_DIR = Path(__file__).resolve().parent
 JSON_DIR = DATA_DIR / "databases_qwen" / "chunked_reports"
 FAISS_DIR = DATA_DIR / "databases_qwen" / "vector_dbs"
 FAISS_DIR.mkdir(parents=True, exist_ok=True)
+
+def upload_chunks_to_qdrant(client, collection, file_sha1, chunks, embeddings):
+    points = []
+
+    for chunk, embedding in zip(chunks, embeddings, strict = True):
+        point_id = str(uuid5(NAMESPACE_URL, f"{file_sha1}:{chunk.id}"))
+
+        points.append({
+            "id": point_id,
+            "vector": embedding.tolist(),
+            "payload": {
+                "sha1": file_sha1,
+                "chunk_id": chunk.id,
+                "page": chunk.page,
+                "text": chunk.text,
+            },
+        })
+
+    response = client.put(
+        f"/collections/{collection}/points",
+        params={"wait": "true"},
+        json={"points": points},
+    )
+    response.raise_for_status()
+
+    if response.json()["result"]["status"] != "completed":
+        raise RuntimeError("Qdrant did not confirm the upload.")
 
 
 def build_databases(*,force: bool = False):

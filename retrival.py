@@ -2,7 +2,7 @@ from hashlib import sha1
 import json
 import os
 from pathlib import Path
-
+import httpx
 import faiss
 import numpy as np
 from dotenv import load_dotenv
@@ -64,6 +64,48 @@ def embed_query(query):
 
 
 # 3. Vector search and parent page retrieval
+def search_qdrant(query_vector, file_sha1, top_k=5):
+    url = os.environ["QDRANT_URL"].rstrip("/")
+
+    response = httpx.post(
+        f"{url}/collections/financial_reports_preview/points/query",
+        headers={"api-key": os.environ["QDRANT_API_KEY"]},
+        json={
+            "query": query_vector[0].tolist(),
+            "filter": {
+                "must": [
+                    {"key": "sha1", "match": {"value": file_sha1}}
+                ]
+            },
+            "limit": top_k,
+            "with_payload": ["sha1", "chunk_id", "page", "text"],
+            "params": {"exact": True},
+        },
+        timeout=30.0,
+    )
+    response.raise_for_status()
+
+    chunks = []
+    for point in response.json()["result"]["points"]:
+        payload = point["payload"]
+        chunks.append(
+            RetrievedChunk(
+                sha1=payload["sha1"],
+                id=payload["chunk_id"],
+                page=payload["page"],
+                text=payload["text"],
+                score=point["score"],
+            )
+        )
+    return chunks
+
+
+
+     
+
+
+
+
 def retrieve(
     query,
     company_query_list,
@@ -102,39 +144,26 @@ def retrieve(
 
 
 if __name__ == "__main__":
-    from company_router import (
-        load_company_mapping,
-        identify_companies,
-    )
+    file_sha1 = "14fa568899745270c4ff2c10073f97f2c2e7764b"
+    query = "Empire ownership interest in Crombie REIT in 2022"
 
-    databases = load_databases()
+    report = load_databases()[file_sha1]
+    query_vector = embed_query(query)
 
-    # Load once
-    company_mapping = load_company_mapping()
+    _, indices = report["index"].search(query_vector, k=5)
+    local_chunks = [
+        report["chunks"][int(idx)]
+        for idx in indices[0]
+        if idx != -1
+    ]
 
-    # Test query
-    queries = ["What was Compagnie Financière Tradition's reported consolidated revenue in 2022?",
-             "reported consolidated revenue in 2022."]
-    
-    company_list = identify_companies(
-                queries[0],
-                company_mapping
-            )
-    
-    for query in queries:
-        context = retrieve(
-            query=query,
-            company_query_list=company_list,
-            top_k=5,
-            databases=databases
-        )
+    cloud_chunks = search_qdrant(query_vector, file_sha1, top_k=5)
 
-        for company_name, chunks in context.items():
-            print(f"Company: {company_name}")
+    local = [(chunk.id, chunk.page, chunk.text) for chunk in local_chunks]
+    cloud = [(chunk.id, chunk.page, chunk.text) for chunk in cloud_chunks]
 
-            for chunk in chunks:
-                print(
-                    f"Page: {chunk.page}, "
-                    f"Score: {chunk.score:.4f}"
-                )
-                print(chunk.text[:300])
+    print("FAISS:", [(chunk.id, chunk.page) for chunk in local_chunks])
+    print("Qdrant:", [(chunk.id, chunk.page) for chunk in cloud_chunks])
+
+    assert local == cloud, "Top 5 results differ."
+    print("Top 5 顺序、页码和文本完全一致。")
