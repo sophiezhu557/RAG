@@ -10,18 +10,7 @@ def normalize(text):
 
 def load_company_mapping():
     with open(csv_path, encoding="utf-8-sig", newline="") as f:
-        company_mapping = list(csv.DictReader(f))
-
-    valid_sha1 = {
-        path.stem 
-        for path in (Path(__file__).resolve().parent / "PDFs").glob("*.pdf")
-    }
-
-    company_mapping = [
-        row for row in company_mapping
-        if row["sha1"] in valid_sha1
-    ]
-    return company_mapping
+        return list(csv.DictReader(f))
 
 
 def identify_companies(query, company_mapping, threshold=80):

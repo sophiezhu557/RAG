@@ -10,6 +10,7 @@ from retrival import load_databases, retrieve
 from schemas import RAGResponse, TokenUsage
 from prompts import SYSTEM_prompt, build_user_question
 from query_rewrite import rewrite_query
+import httpx
 
 
 load_dotenv()
@@ -19,8 +20,21 @@ llm = OpenAI(
     base_url="https://api.deepseek.com"
 )
 
+
+def load_cloud_sha1s():
+    url = os.environ["QDRANT_URL"].rstrip("/")
+    response = httpx.post(
+        f"{url}/collections/financial_reports/facet",
+        headers = {"api-key": os.environ["QDRANT_API_KEY"]},
+        json={"key": "sha1", "limit": 100, "exact": True},
+        timeout=30.0,
+    )
+    response.raise_for_status()
+    return {hit["value"] for hit in response.json()["result"]["hits"]}
+
+
 company_mapping = load_company_mapping()
-databases = load_databases()
+databases = load_cloud_sha1s()
 
 
 # 1. State
@@ -38,10 +52,7 @@ class RAGState(TypedDict, total=False):
 
 def query_rewritting_node(state: RAGState):
     question = state["question"]
-    company_query_list = identify_companies(
-            question,
-            company_mapping
-        )
+    company_query_list = state["company_query_list"]
     
     rewritten_query, usage = rewrite_query(question, company_query_list, llm)
     
@@ -58,7 +69,6 @@ def retrieval_node(state: RAGState):
         "selected_chunks": retrieve(
                     query=state["rewritten_query"],
                     company_query_list=state["company_query_list"],
-                    databases=databases,
                     top_k=5
                 )
 

@@ -68,7 +68,7 @@ def search_qdrant(query_vector, file_sha1, top_k=5):
     url = os.environ["QDRANT_URL"].rstrip("/")
 
     response = httpx.post(
-        f"{url}/collections/financial_reports_preview/points/query",
+        f"{url}/collections/financial_reports/points/query",
         headers={"api-key": os.environ["QDRANT_API_KEY"]},
         json={
             "query": query_vector[0].tolist(),
@@ -100,12 +100,6 @@ def search_qdrant(query_vector, file_sha1, top_k=5):
     return chunks
 
 
-
-     
-
-
-
-
 def retrieve(
     query,
     company_query_list,
@@ -120,50 +114,7 @@ def retrieve(
         company_name = company["company_name"]
         file_sha1 = company["sha1"]
 
-        index = databases[file_sha1]["index"]
-        chunks = databases[file_sha1]["chunks"]
-
-        scores, indices = index.search(query_vector, k=top_k)
-
-        selected_chunks[company_name] = []
-        for idx, score in zip(indices[0], scores[0]):
-            if idx == -1:
-                continue
-            chunk = chunks[int(idx)]
-            selected_chunk = RetrievedChunk(
-                            sha1 = file_sha1,
-                            page = chunk.page,
-                            text = chunk.text,
-                            id = chunk.id,
-                            score = float(score)
-                        )
-            
-            selected_chunks[company_name].append(selected_chunk)
+        chunks = search_qdrant(query_vector, file_sha1, top_k)
+        selected_chunks.setdefault(company_name, []).extend(chunks)
 
     return selected_chunks       
-
-
-if __name__ == "__main__":
-    file_sha1 = "14fa568899745270c4ff2c10073f97f2c2e7764b"
-    query = "Empire ownership interest in Crombie REIT in 2022"
-
-    report = load_databases()[file_sha1]
-    query_vector = embed_query(query)
-
-    _, indices = report["index"].search(query_vector, k=5)
-    local_chunks = [
-        report["chunks"][int(idx)]
-        for idx in indices[0]
-        if idx != -1
-    ]
-
-    cloud_chunks = search_qdrant(query_vector, file_sha1, top_k=5)
-
-    local = [(chunk.id, chunk.page, chunk.text) for chunk in local_chunks]
-    cloud = [(chunk.id, chunk.page, chunk.text) for chunk in cloud_chunks]
-
-    print("FAISS:", [(chunk.id, chunk.page) for chunk in local_chunks])
-    print("Qdrant:", [(chunk.id, chunk.page) for chunk in cloud_chunks])
-
-    assert local == cloud, "Top 5 results differ."
-    print("Top 5 顺序、页码和文本完全一致。")
