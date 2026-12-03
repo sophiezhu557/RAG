@@ -14,7 +14,9 @@ JSON_DIR = DATA_DIR / "databases_qwen" / "chunked_reports"
 FAISS_DIR = DATA_DIR / "databases_qwen" / "vector_dbs"
 FAISS_DIR.mkdir(parents=True, exist_ok=True)
 
-def upload_chunks_to_qdrant(client, collection, file_sha1, chunks, embeddings):
+def upload_chunks_to_qdrant(
+        client, collection, file_sha1, chunks, embeddings, *, insert_only=False
+):
     points = []
 
     for chunk, embedding in zip(chunks, embeddings, strict = True):
@@ -31,10 +33,13 @@ def upload_chunks_to_qdrant(client, collection, file_sha1, chunks, embeddings):
             },
         })
 
+    body = {"points": points}
+    if insert_only:
+        body["update_mode"] = "insert_only"
     response = client.put(
         f"/collections/{collection}/points",
         params={"wait": "true"},
-        json={"points": points},
+        json=body,
     )
     response.raise_for_status()
 

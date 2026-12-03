@@ -26,6 +26,33 @@ class MDTableSerializerProvider(ChunkingSerializerProvider):
         ) 
 
 
+def parse_pdf_chunks(pdf, file_sha1, converter, chunker):
+    document = converter.convert(pdf).document
+    chunks = []
+
+    for chunk_id, chunk in enumerate(chunker.chunk(dl_doc=document)):
+        page_numbers = [
+            prov.page_no
+            for item in chunk.meta.doc_items
+            for prov in (item.prov or [])
+        ]
+
+        if not page_numbers:
+            raise ValueError(f"Chunk {chunk_id} in {pdf.name} has no source page.")
+
+        source_types = [item.label.value for item in chunk.meta.doc_items]
+        chunks.append(DocumentChunk(
+            id=chunk_id,
+            sha1=file_sha1,
+            page=min(page_numbers),
+            heading=chunk.meta.headings or [],
+            type="table" if "table" in source_types else "content",
+            text=chunker.contextualize(chunk),
+        ))
+
+    return chunks, len(document.pages)
+
+
 def parse_pdf():
     tokenizer = HuggingFaceTokenizer(
         tokenizer=AutoTokenizer.from_pretrained("Qwen/Qwen3-Embedding-0.6B"),
@@ -51,39 +78,16 @@ def parse_pdf():
         if output_path.exists():
             continue
 
-        result = converter.convert(pdf)
-        document = result.document
-        # document.save_as_json(f"{pdf.stem}docling_debug.json")
-        print("Docling parsing completed.")
-
-        chunks = []
-        
-        for i, chunk in enumerate(list(chunker.chunk(dl_doc=document))):
-            page_numbers = sorted({
-                prov.page_no 
-                for item in chunk.meta.doc_items
-                for prov in (item.prov or [])
-            })
-
-            source_types = [item.label.value for item in chunk.meta.doc_items]
-            stored_chunk = DocumentChunk(
-                id = i,
-                sha1 = pdf.stem,
-                page = page_numbers[0],
-                heading = chunk.meta.headings or [],
-                type = "table" if "table" in source_types else "content",
-                text = chunker.contextualize(chunk),
-            )
-            chunks.append(stored_chunk.model_dump())
+        chunks, pages_amount = parse_pdf_chunks(pdf, pdf.stem, converter, chunker)
 
         with open(output_path, "w", encoding="utf-8") as f:
             json.dump({
                 "metainfo":{
                     "sha1": pdf.stem,
-                    "pages_amount": len(document.pages)
+                    "pages_amount": pages_amount
                 },
                 "content":{
-                    "chunks": chunks
+                    "chunks": [chunk.model_dump() for chunk in chunks]
                 }
             },
             f,
