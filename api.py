@@ -186,7 +186,12 @@ def queue_pdf(file: UploadFile):
 
 
 @app.post("/rag/reports", status_code=202)
-def upload_reports(files: list[UploadFile] = File(alias="file")):
+def upload_reports(
+    files: list[UploadFile] = File(
+        alias="file",
+        json_schema_extra={"items": {"type": "string", "format": "binary"}},
+    )
+):
     reports = []
 
     for file in files:
