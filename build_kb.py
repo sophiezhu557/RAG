@@ -20,6 +20,44 @@ PDF_UPLOAD_DIR = Path(__file__).resolve().parent / "PDFs"
 COLLECTION = "financial_reports"
 
 
+def make_report_chunker(tokenizer):
+    return HybridChunker(
+        tokenizer=HuggingFaceTokenizer(tokenizer=tokenizer, max_tokens=300),
+        merge_peers=True,
+        repeat_table_header=True,
+        serializer_provider=MDTableSerializerProvider(),
+    )
+
+
+def upload_pdf_to_qdrant(pdf, client, model, converter, chunker):
+    with pdf.open("rb") as source:
+        file_sha1 = file_digest(source, "sha1").hexdigest()
+
+    chunks, pages = parse_pdf_chunks(pdf, file_sha1, converter, chunker)
+    if not chunks:
+        raise ValueError("No chunks were extracted.")
+
+    stored = count_report_chunks(client, file_sha1)
+    if stored < len(chunks):
+        for start in range(0, len(chunks), 64):
+            batch = chunks[start:start + 64]
+            vectors = model.encode_document(
+                [chunk.text for chunk in batch],
+                batch_size=4,
+                normalize_embeddings=True,
+                convert_to_numpy=True,
+            )
+            upload_chunks_to_qdrant(
+                client, COLLECTION, file_sha1, batch, vectors, insert_only=True
+            )
+        stored = count_report_chunks(client, file_sha1)
+
+    if stored != len(chunks):
+        raise RuntimeError(f"Expected {len(chunks)} chunks in Qdrant, found {stored}.")
+
+    return {"sha1": file_sha1, "pages": pages, "chunks": stored}
+
+
 def build_knowledge_base(force = False):
     RESULTS_DIR.mkdir(parents=True, exist_ok = True)
 
@@ -83,46 +121,14 @@ def build_cloud_knowledge_base(pdf_dir):
 
         model = SentenceTransformer("Qwen/Qwen3-Embedding-0.6B")
         converter = DocumentConverter()
-        chunker = HybridChunker(
-            tokenizer=HuggingFaceTokenizer(tokenizer=model.tokenizer, max_tokens=300),
-            merge_peers=True,
-            repeat_table_header=True,
-            serializer_provider=MDTableSerializerProvider(),
-        )
+        chunker = make_report_chunker(model.tokenizer)
 
         for number, pdf in enumerate(pdfs, start=1):
             print(f"[{number}/{len(pdfs)}] {pdf.name}", flush=True)
 
             try:
-                with pdf.open("rb") as source:
-                    file_sha1 = file_digest(source, "sha1").hexdigest()
-
-                chunks, _ = parse_pdf_chunks(pdf, file_sha1, converter, chunker)
-                if not chunks:
-                    raise ValueError("No chunks were extracted.")
-
-                stored = count_report_chunks(client, file_sha1)
-                if stored < len(chunks):
-                    for start in range(0, len(chunks), 64):
-                        batch = chunks[start:start + 64]
-                        vectors = model.encode_document(
-                            [chunk.text for chunk in batch],
-                            batch_size=1,
-                            normalize_embeddings=True,
-                            convert_to_numpy=True,
-                        )
-                        upload_chunks_to_qdrant(
-                            client, COLLECTION, file_sha1, batch, vectors,
-                            insert_only=True,
-                        )
-                    stored = count_report_chunks(client, file_sha1)
-
-                if stored != len(chunks):
-                    raise RuntimeError(
-                        f"Expected {len(chunks)} chunks in Qdrant, found {stored}."
-                    )
-
-                print(f"  Verified {stored} chunks | {file_sha1}", flush=True)
+                report = upload_pdf_to_qdrant(pdf, client, model, converter, chunker)
+                print(f"  Verified {report['chunks']} chunks | {report['sha1']}", flush=True)
             except (ConversionError, OSError, ValueError, httpx.HTTPError, RuntimeError) as error:
                 failures.append(pdf.name)
                 print(f"  Failed: {error}", flush=True)
