@@ -164,8 +164,7 @@ def process_report(job_id, folder):
         upload_jobs[job_id] = {"status": "failed", "message": str(error)}
 
 
-@app.post("/rag/reports", status_code=202)
-def upload_report(file: UploadFile = File()):
+def queue_pdf(file: UploadFile):
     if b"%PDF-" not in file.file.read(1024):
         raise HTTPException(status_code=415, detail="Please upload a PDF.")
     file.file.seek(0)
@@ -184,6 +183,23 @@ def upload_report(file: UploadFile = File()):
         raise
 
     return {"job_id": job_id, "status": "queued"}
+
+
+@app.post("/rag/reports", status_code=202)
+def upload_reports(files: list[UploadFile] = File(alias="file")):
+    reports = []
+
+    for file in files:
+        try:
+            result = queue_pdf(file)
+        except HTTPException as error:
+            result = {"status": "failed", "message": error.detail}
+        except (OSError, RuntimeError) as error:
+            result = {"status": "failed", "message": str(error)}
+
+        reports.append({"filename": file.filename, **result})
+
+    return {"reports": reports}
 
 
 @app.get("/rag/reports/jobs/{job_id}")
