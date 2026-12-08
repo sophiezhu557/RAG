@@ -1,10 +1,8 @@
 from pathlib import Path
-from pickle import load
 from dotenv import load_dotenv
-from openai import OpenAI
 from sentence_transformers import SentenceTransformer
 from schemas import DocumentChunk, RetrievedChunk
-from storage import read_file, list_files, load_faiss, load_json
+from storage import list_files, load_faiss, load_json
 from time import perf_counter
 from concurrent.futures import ThreadPoolExecutor #用于并行加载vectors
 
@@ -22,16 +20,16 @@ def get_available_sha1s():
         for file in list_files(FAISS_DIR)
         if file.endswith(".faiss")
     }
-    json_sha1s = [
+    json_sha1s = {
         Path(file).stem 
         for file in list_files(JSON_DIR)
         if file.endswith(".json")
-    ]
+    }
     available_sha1s = json_sha1s & faiss_sha1s
     return available_sha1s
     
 
-def load_database(sha1, databases):
+def load_database(sha1):
     print(f"Cache miss: {sha1}")
 
     start = perf_counter()
@@ -87,10 +85,9 @@ def load_required_databases(company_query_list, databases, max_workers=4):
             }
 
             for sha1, future in futures.items():
-                databases[sha1] = futures.result()
+                databases[sha1] = future.result()
 
     print(f"Total loading time: {perf_counter() - start:.2f}s")
-    return databases
 
 
 # 2. Generate query embedding
@@ -106,27 +103,23 @@ def embed_query(query):
 def retrieve(
     query,
     company_query_list,
-    top_k=5,
-    databases=None
-    ):
-
-    if databases is None:
-        databases = {}
+    databases,
+    top_k=5):
 
     query_vector = embed_query(query)
     selected_chunks = {}
+    load_required_databases(company_query_list, databases)
 
     for company in company_query_list:
         company_name = company["company_name"]
         file_sha1 = company["sha1"]
 
-        database = load_required_databases(file_sha1, databases)
-        index = database[file_sha1]["index"]
-        chunks = database[file_sha1]["chunks"]
+        index = databases[file_sha1]["index"]
+        chunks = databases[file_sha1]["chunks"]
 
         scores, indices = index.search(query_vector, k=top_k)
 
-        selected_chunks[company_name] = []
+        selected_chunks.setdefault(company_name, [])
         for idx, score in zip(indices[0], scores[0]):
             if idx == -1:
                 continue
