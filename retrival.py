@@ -2,7 +2,7 @@ from hashlib import sha1
 import json
 import os
 from pathlib import Path
-import httpx
+
 import faiss
 import numpy as np
 from dotenv import load_dotenv
@@ -64,42 +64,6 @@ def embed_query(query):
 
 
 # 3. Vector search and parent page retrieval
-def search_qdrant(query_vector, file_sha1, top_k=5):
-    url = os.environ["QDRANT_URL"].rstrip("/")
-
-    response = httpx.post(
-        f"{url}/collections/financial_reports/points/query",
-        headers={"api-key": os.environ["QDRANT_API_KEY"]},
-        json={
-            "query": query_vector[0].tolist(),
-            "filter": {
-                "must": [
-                    {"key": "sha1", "match": {"value": file_sha1}}
-                ]
-            },
-            "limit": top_k,
-            "with_payload": ["sha1", "chunk_id", "page", "text"],
-            "params": {"exact": True},
-        },
-        timeout=30.0,
-    )
-    response.raise_for_status()
-
-    chunks = []
-    for point in response.json()["result"]["points"]:
-        payload = point["payload"]
-        chunks.append(
-            RetrievedChunk(
-                sha1=payload["sha1"],
-                id=payload["chunk_id"],
-                page=payload["page"],
-                text=payload["text"],
-                score=point["score"],
-            )
-        )
-    return chunks
-
-
 def retrieve(
     query,
     company_query_list,
@@ -114,7 +78,63 @@ def retrieve(
         company_name = company["company_name"]
         file_sha1 = company["sha1"]
 
-        chunks = search_qdrant(query_vector, file_sha1, top_k)
-        selected_chunks.setdefault(company_name, []).extend(chunks)
+        index = databases[file_sha1]["index"]
+        chunks = databases[file_sha1]["chunks"]
+
+        scores, indices = index.search(query_vector, k=top_k)
+
+        selected_chunks[company_name] = []
+        for idx, score in zip(indices[0], scores[0]):
+            if idx == -1:
+                continue
+            chunk = chunks[int(idx)]
+            selected_chunk = RetrievedChunk(
+                            sha1 = file_sha1,
+                            page = chunk.page,
+                            text = chunk.text,
+                            id = chunk.id,
+                            score = float(score)
+                        )
+            
+            selected_chunks[company_name].append(selected_chunk)
 
     return selected_chunks       
+
+
+if __name__ == "__main__":
+    from company_router import (
+        load_company_mapping,
+        identify_companies,
+    )
+
+    databases = load_databases()
+
+    # Load once
+    company_mapping = load_company_mapping()
+
+    # Test query
+    queries = ["What was Compagnie Financière Tradition's reported consolidated revenue in 2022?",
+             "reported consolidated revenue in 2022."]
+    
+    company_list = identify_companies(
+                queries[0],
+                company_mapping
+            )
+    
+    for query in queries:
+        context = retrieve(
+            query=query,
+            company_query_list=company_list,
+            top_k=5,
+            databases=databases
+        )
+
+        for company_name, chunks in context.items():
+            print(f"Company: {company_name}")
+
+            for chunk in chunks:
+                print(
+                    f"Page: {chunk.page}, "
+                    f"Score: {chunk.score:.4f}"
+                )
+                print(chunk.text[:300])
