@@ -50,6 +50,7 @@ class RAGResponse(BaseModel):
     message: str | None = None
     final_answer: str | None = None
     company_query_list: list[dict] = Field(default_factory=list)
+    indexed_companies: list[dict] = Field(default_factory=list)
     selected_chunks: dict[str, list[RetrievedChunk]] = Field(default_factory=dict)
     rewrite_usage: TokenUsage = Field(default_factory=TokenUsage)
     generation_usage: TokenUsage = Field(default_factory=TokenUsage)

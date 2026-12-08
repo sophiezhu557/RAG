@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from langgraph.graph import StateGraph, START, END
 from company_router import load_company_mapping, identify_companies
-from retrival import load_databases, retrieve
+from retrival import get_available_sha1s, retrieve
 from schemas import RAGResponse, TokenUsage
 from prompts import SYSTEM_prompt, build_user_question
 from query_rewrite import rewrite_query
@@ -19,8 +19,10 @@ llm = OpenAI(
     base_url="https://api.deepseek.com"
 )
 
-company_mapping = load_company_mapping()
-databases = load_databases()
+
+available_sha1s = get_available_sha1s()
+company_mapping = load_company_mapping(available_sha1s)
+databases = {}
 
 
 # 1. State
@@ -38,15 +40,10 @@ class RAGState(TypedDict, total=False):
 
 def query_rewritting_node(state: RAGState):
     question = state["question"]
-    company_query_list = identify_companies(
-            question,
-            company_mapping
-        )
     
-    rewritten_query, usage = rewrite_query(question, company_query_list, llm)
+    rewritten_query, usage = rewrite_query(question, state["company_query_list"], llm)
     
     return {
-        "company_query_list": company_query_list,
         "rewritten_query": rewritten_query,
         "rewrite_usage": usage   
     }
@@ -61,7 +58,6 @@ def retrieval_node(state: RAGState):
                     databases=databases,
                     top_k=5
                 )
-
     }
 
 
@@ -138,13 +134,11 @@ def run_rag(question):
             message="No matching company was identified.",
         )
 
-    missing = [company for company in companies if company["sha1"] not in databases ]
-
     indexed = []
     missing = []
 
     for company in companies:
-        if company["sha1"] in databases:
+        if company["sha1"] in available_sha1s:
             indexed.append(company)
         else:
             missing.append(company)
@@ -159,12 +153,14 @@ def run_rag(question):
             status="MissingIndex",
             rewritten_query=None,
             company_query_list=companies,
+            indexed_companies=[],
             message=index_message,
         )
     
     result = app.invoke({
         "question": question,
-        "company_query_list": indexed
+        "company_query_list": companies,
+        "indexed_companies": indexed
     })
 
     message = " ".join(
