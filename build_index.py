@@ -6,16 +6,32 @@ import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer
 from schemas import DocumentChunk
+from storage import list_files, load_json, save_faiss
 
-DATA_DIR = Path(__file__).resolve().parent
-JSON_DIR = DATA_DIR / "databases_qwen" / "chunked_reports"
-FAISS_DIR = DATA_DIR / "databases_qwen" / "vector_dbs"
-FAISS_DIR.mkdir(parents=True, exist_ok=True)
+JSON_DIR = "databases_qwen/chunked_reports/"
+FAISS_DIR = "databases_qwen/vector_dbs/"
 
 
 def build_databases(*,force: bool = False):
     # 1. Check JSON files
-    json_files = list(JSON_DIR.glob("*.json"))
+    json_files = sorted([
+        file for file in list_files(JSON_DIR)
+        if file.endswith(".json")
+    ])
+    existing_faiss = set(list_files(FAISS_DIR))
+    
+    required_jsons = []
+    for json_path in json_files:
+        sha1 = Path(json_path).stem
+        faiss_path = f"{FAISS_DIR}{sha1}.faiss"
+        if faiss_path in existing_faiss and not force:
+            print(f"Skipping {sha1}: index already exists")
+            continue
+        required_jsons.append(json_path)
+
+    if not required_jsons:
+        print("No new indexes to build.")
+        return []
 
     # 2. Load Qwen only after confirming data exists
     print("Loading Qwen model...", flush=True)
@@ -26,24 +42,21 @@ def build_databases(*,force: bool = False):
     # 3. Build indexes
     indexed_sha1s = []
     for json_path in json_files:
-        file_sha1 = json_path.stem
-        faiss_path = FAISS_DIR / f"{file_sha1}.faiss"
+        sha1 = Path(json_path).stem
+        faiss_path = f"{FAISS_DIR}{sha1}.faiss"
 
-        with open(json_path, encoding="utf-8") as f:
-            document = json.load(f)
+        document = load_json(json_path)
 
         # 从json中读取符合pydantic定义格式的chunk
         chunks = [DocumentChunk.model_validate(chunk) 
             for chunk in document["content"]["chunks"]]
         chunk_texts = [chunk.text for chunk in chunks]
 
-        if faiss_path.exists() and not force:
-            index = faiss.read_index(str(faiss_path))
-            if index.ntotal == len(chunk_texts):
-                print(f"Skipping {file_sha1}: index already exists")
-                continue
+        if not chunk_texts:
+            print(f"Skipping {sha1}: no chunks found")
+            continue
 
-        print(f"Embedding {file_sha1}: {len(chunk_texts)} chunks",flush=True)
+        print(f"Embedding {sha1}: {len(chunk_texts)} chunks",flush=True)
 
         index = None
 
@@ -67,9 +80,12 @@ def build_databases(*,force: bool = False):
 
             index.add(chunk_embeddings)
 
-        faiss.write_index(index, str(faiss_path))
+        assert index.ntotal == len(chunk_texts)
+
+        save_faiss(faiss_path, index)
+
         print("Saved:", faiss_path, flush=True)
-        indexed_sha1s.append(file_sha1)
+        indexed_sha1s.append(sha1)
     return indexed_sha1s
 
 if __name__ == "__main__":

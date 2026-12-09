@@ -9,12 +9,13 @@ from transformers import AutoTokenizer
 from docling_core.transforms.chunker.hierarchical_chunker import ChunkingDocSerializer, ChunkingSerializerProvider
 from docling_core.transforms.serializer.markdown import MarkdownTableSerializer, MarkdownParams
 from schemas import DocumentChunk
+from io import BytesIO
+from docling.datamodel.base_models import DocumentStream
+from storage import list_files, read_file, save_json 
 
-DATA_DIR = Path(__file__).resolve().parent
-PDF_DIR = DATA_DIR / "PDFs"
-_n = 20 # parse how many PDFs this time
-OUTPUT_DIR = DATA_DIR / "databases_qwen" / "chunked_reports"
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+PDF_DIR =  Path(__file__).resolve().parent / "PDFs/"
+_n = 2 # parse how many PDFs this time
+OUTPUT_DIR = "databases_qwen/chunked_reports/"
 
 
 class MDTableSerializerProvider(ChunkingSerializerProvider):
@@ -27,6 +28,13 @@ class MDTableSerializerProvider(ChunkingSerializerProvider):
 
 
 def parse_pdf():
+    # pdf_files = sorted([
+    #     file for file in list_files(PDF_DIR)
+    #     if file.endswith(".pdf")
+    # ])
+
+    existing_jsons = set(list_files(OUTPUT_DIR))
+
     tokenizer = HuggingFaceTokenizer(
         tokenizer=AutoTokenizer.from_pretrained("Qwen/Qwen3-Embedding-0.6B"),
         max_tokens=300
@@ -41,16 +49,20 @@ def parse_pdf():
 
     parsed_sha1s = []
     converter = DocumentConverter()
-    for i, pdf in enumerate(PDF_DIR.glob("*.pdf")):
 
-        if i > _n:
-            break 
+    for pdf in PDF_DIR.glob("*.pdf"):
 
-        output_path = OUTPUT_DIR / f"{pdf.stem}.json"
+        if len(parsed_sha1s) >= _n:
+            break
 
-        if output_path.exists():
+        sha1 = pdf.stem
+        output_path =  f"{OUTPUT_DIR}{sha1}.json"
+
+        if output_path in existing_jsons:
             continue
 
+        print(f"\n[{len(parsed_sha1s) + 1}/{_n}] Processing: {pdf.name}",flush=True)
+        
         result = converter.convert(pdf)
         document = result.document
         # document.save_as_json(f"{pdf.stem}docling_debug.json")
@@ -76,22 +88,21 @@ def parse_pdf():
             )
             chunks.append(stored_chunk.model_dump())
 
-        with open(output_path, "w", encoding="utf-8") as f:
-            json.dump({
-                "metainfo":{
-                    "sha1": pdf.stem,
-                    "pages_amount": len(document.pages)
-                },
-                "content":{
-                    "chunks": chunks
-                }
+        
+        report = {
+            "metainfo":{
+                "sha1": sha1,
+                "pages_amount": len(document.pages)
             },
-            f,
-            ensure_ascii = False,
-            indent=2)
+            "content":{
+                "chunks": chunks
+            }
+        }
+        save_json(output_path, report)
 
         print(f"Saved {len(chunks)} chunks: {output_path}")
-        parsed_sha1s.append(pdf.stem)
+        parsed_sha1s.append(sha1)
+
     return parsed_sha1s
 
 

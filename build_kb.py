@@ -12,7 +12,7 @@ def build_knowledge_base(force = False):
 
     print("[1] Starting PDF parsing...", flush=True)
     start = time.perf_counter()
-    parsed_pdfs = parse_pdf()
+    parsed_pdfs = parse_pdf() 
     parsing_end = time.perf_counter()
     print("[2] PDF parsing finished.", flush=True)
     
@@ -24,6 +24,7 @@ def build_knowledge_base(force = False):
     metrics = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "new_pdf_count": len(set(parsed_pdfs) & set(indexed_pdfs)),
+        "parsed_pdf_count": len(parsed_pdfs),
         "indexed_pdf_count": len(indexed_pdfs),
         "parsing_chunking_seconds": round(parsing_end - start, 3),
         "embedding_indexing_seconds": round(indexing_end - parsing_end, 3),

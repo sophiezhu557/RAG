@@ -8,14 +8,9 @@ csv_path = Path(__file__).resolve().parent / "company_name.csv"
 def normalize(text):
     return re.sub(r"[^a-z0-9]+", " ", str(text).casefold()).strip()
 
-def load_company_mapping(available_sha1s):
+def load_company_mapping():
     with open(csv_path, encoding="utf-8-sig", newline="") as f:
         company_mapping = list(csv.DictReader(f))
-
-    company_mapping = [
-        row for row in company_mapping
-        if row["sha1"] in available_sha1s
-    ]
     return company_mapping
 
 

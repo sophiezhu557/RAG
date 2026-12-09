@@ -68,9 +68,9 @@ def load_database(sha1):
     }
 
 
-def load_required_databases(company_query_list, databases, max_workers=4):
+def load_required_databases(indexed_companies, databases, max_workers=4):
     start = perf_counter()
-    required_sha1s = {company["sha1"] for company in company_query_list}
+    required_sha1s = {company["sha1"] for company in indexed_companies}
 
     missing_sha1s = required_sha1s - databases.keys()
     print(f"Required reports: {len(required_sha1s)}")
@@ -102,15 +102,15 @@ def embed_query(query):
 # 3. Vector search and parent page retrieval
 def retrieve(
     query,
-    company_query_list,
+    indexed_companies,
     databases,
     top_k=5):
 
     query_vector = embed_query(query)
     selected_chunks = {}
-    load_required_databases(company_query_list, databases)
+    load_required_databases(indexed_companies, databases)
 
-    for company in company_query_list:
+    for company in indexed_companies:
         company_name = company["company_name"]
         file_sha1 = company["sha1"]
 
@@ -138,43 +138,40 @@ def retrieve(
 
 
 if __name__ == "__main__":
-    # from company_router import (
-    #     load_company_mapping,
-    #     identify_companies,
-    # )
+    from company_router import (
+        load_company_mapping,
+        identify_companies,
+    )
 
     available_sha1s = get_available_sha1s()
     databases = {}
 
     # Load once
-    # company_mapping = load_company_mapping()
+    company_mapping = load_company_mapping(available_sha1s)
 
     # # Test query
-    # queries = ["What was Compagnie Financière Tradition's reported consolidated revenue in 2022?",
-    #          "reported consolidated revenue in 2022."]
+    queries = ["What was Compagnie Financière Tradition's reported consolidated revenue in 2022?",
+             "reported consolidated revenue in 2022."]
     
-    # company_list = identify_companies(
-    #             queries[0],
-    #             company_mapping
-    #         )
-#     company_list = [
-#     company for company in company_list
-#     if company["sha1"] in available_sha1s
-# ]
-    # for query in queries:
-    #     context = retrieve(
-    #         query=query,
-    #         company_query_list=company_list,
-    #         top_k=5,
-    #         databases=databases
-    #     )
+    company_list = identify_companies(
+                queries[0],
+                company_mapping
+            )
+    
+    for query in queries:
+        context = retrieve(
+            query=query,
+            indexed_companies=company_list,
+            top_k=5,
+            databases=databases
+        )
 
-    #     for company_name, chunks in context.items():
-    #         print(f"Company: {company_name}")
+        for company_name, chunks in context.items():
+            print(f"Company: {company_name}")
 
-    #         for chunk in chunks:
-    #             print(
-    #                 f"Page: {chunk.page}, "
-    #                 f"Score: {chunk.score:.4f}"
-    #             )
-    #             print(chunk.text[:300])
+            for chunk in chunks:
+                print(
+                    f"Page: {chunk.page}, "
+                    f"Score: {chunk.score:.4f}"
+                )
+                print(chunk.text[:300])

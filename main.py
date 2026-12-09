@@ -21,7 +21,7 @@ llm = OpenAI(
 
 
 available_sha1s = get_available_sha1s()
-company_mapping = load_company_mapping(available_sha1s)
+company_mapping = load_company_mapping()
 databases = {}
 
 
@@ -30,6 +30,7 @@ class RAGState(TypedDict, total=False):
     question: str
     rewritten_query: str
     company_query_list: list[dict]
+    indexed_companies: list[dict]  
     selected_chunks: dict
     final_answer: str
     status: str
@@ -54,7 +55,7 @@ def retrieval_node(state: RAGState):
     return {
         "selected_chunks": retrieve(
                     query=state["rewritten_query"],
-                    company_query_list=state["company_query_list"],
+                    indexed_companies=state["indexed_companies"],
                     databases=databases,
                     top_k=5
                 )
@@ -171,6 +172,7 @@ def run_rag(question):
         final_answer=result.get("final_answer"),
         rewritten_query=result.get("rewritten_query"),
         company_query_list=companies,
+        indexed_companies=indexed,
         selected_chunks=result.get("selected_chunks", {}),
         status=result["status"],
         message=message,

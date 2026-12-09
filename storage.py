@@ -1,117 +1,130 @@
-import os 
-from dotenv import load_dotenv
-from qcloud_cos import CosConfig, CosS3Client
+import os
 import json
 import faiss
 import numpy as np
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from dotenv import load_dotenv
+from huggingface_hub import HfApi
 
 
 load_dotenv()
 
-COS_BUCKET = os.environ.get("COS_BUCKET")
+HF_BUCKET = os.environ.get("HF_BUCKET")
 
-config = CosConfig(
-    Region=os.environ.get("COS_REGION"),
-    SecretId=os.environ.get("COS_SECRET_ID"),
-    SecretKey=os.environ.get("COS_SECRET_KEY"),
-    Scheme="https"
+client = HfApi(
+    endpoint="https://huggingface.co",
+    token=os.environ.get("HF_TOKEN")
 )
 
-client = CosS3Client(config)
-
 def list_files(prefix=""): # glob()
-    files = []
-    marker = ""
-
-    while True:
-        response = client.list_objects(
-            Bucket=COS_BUCKET,
-            Prefix=prefix,
-            Marker=marker,
-            MaxKeys=1000
+    files = [
+        item.path
+        for item in client.list_bucket_tree(
+            HF_BUCKET,
+            prefix=prefix.rstrip("/"),
+            recursive=True,
         )
-
-        files.extend(
-            item["Key"]
-            for item in response.get("Contents", [])
-        )
-
-        if response["IsTruncated"] == "false":
-            break
-
-        marker = response["NextMarker"]
-
+        if item.type == "file"  
+    ]
     return files
 
 
-def read_file(key): # open()
-    response = client.get_object(
-        Bucket=COS_BUCKET,
-        Key=key)
+def read_file(key):
+    with TemporaryDirectory() as tmp_dir:
+        local_path = (Path(tmp_dir) / Path(key).name).resolve()
 
-    stream = response["Body"].get_raw_stream()
+        client.download_bucket_files(
+            HF_BUCKET,
+            files=[(key, str(local_path))],
+            raise_on_missing_files=True
+        )
 
-    try:
-        return stream.read()
-    finally:
-        stream.close()
+        if not local_path.exists():
+            raise FileNotFoundError(
+                f"Downloaded file not found: {local_path}"
+            )
 
+        return local_path.read_bytes()
+    
 
-def load_faiss(key): # faiss.read_index()
+def load_faiss(key):  # faiss.read_index()
     data = read_file(key)
-    index = faiss.deserialize_index(np.frombuffer(data, dtype=np.uint8))
+    index = faiss.deserialize_index(
+        np.frombuffer(data, dtype=np.uint8)
+    )
     return index
 
-def load_json(key): # json.load()
+
+def load_json(key):  # json.load()
     data = read_file(key)
     return json.loads(data)
 
 
-if __name__ == "__main__":
-    from time import perf_counter
+def write_file(key, data):
+    client.batch_bucket_files(
+        bucket_id = HF_BUCKET,
+        add = [(data, key)])
 
-    files = list_files("databases_qwen/")
 
-    faiss_files = [f for f in files if f.endswith(".faiss")]
+def save_json(key, document):
+    data = json.dumps(document, ensure_ascii=False, indent = 2).encode("utf-8")
+    write_file(key, data)
 
-    json_files = {
-        file.rsplit("/", 1)[-1][:-5]: file
-        for file in files
-        if file.endswith(".json")
-    }
 
-    for faiss_key in faiss_files:
-        sha1 = faiss_key.rsplit("/", 1)[-1][:-6]
+def save_faiss(key, index):
+    data = faiss.serialize_index(index).tobytes()
+    write_file(key, data)
 
-        if sha1 in json_files:
-            json_key = json_files[sha1]
-            break
-    else:
-        raise RuntimeError("No matching FAISS and JSON files")
 
-    print("SHA1:", sha1)
 
-    # Load FAISS
-    start = perf_counter()
+# if __name__ == "__main__":
+    # from time import perf_counter
 
-    index = load_faiss(faiss_key)
+    # files = list_files("databases_qwen/")
 
-    print("FAISS loading time:", perf_counter() - start)
-    print("Vector dimension:", index.d)
-    print("Number of vectors:", index.ntotal)
+    # faiss_files = [f for f in files if f.endswith(".faiss")]
 
-    # Load JSON
-    start = perf_counter()
+    # json_files = {
+    #     file.rsplit("/", 1)[-1][:-5]: file
+    #     for file in files
+    #     if file.endswith(".json")
+    # }
 
-    report = load_json(json_key)
+    # for faiss_key in faiss_files:
+    #     sha1 = faiss_key.rsplit("/", 1)[-1][:-6]
 
-    print("JSON loading time:", perf_counter() - start)
+    #     if sha1 in json_files:
+    #         json_key = json_files[sha1]
+    #         break
+    # else:
+    #     raise RuntimeError("No matching FAISS and JSON files")
 
-    chunks = report["content"]["chunks"]
+    # print("SHA1:", sha1)
 
-    print("Number of chunks:", len(chunks))
+    # # Load FAISS
+    # start = perf_counter()
 
-    # Check consistency
-    assert index.ntotal == len(chunks)
+    # index = load_faiss(faiss_key)
 
-    print("FAISS and JSON matched successfully!")
+    # print("FAISS loading time:", perf_counter() - start)
+    # print("Vector dimension:", index.d)
+    # print("Number of vectors:", index.ntotal)
+
+    # # Load JSON
+    # start = perf_counter()
+
+    # report = load_json(json_key)
+
+    # print("JSON loading time:", perf_counter() - start)
+
+    # chunks = report["content"]["chunks"]
+
+    # print("Number of chunks:", len(chunks))
+
+    # # Check consistency
+    # assert index.ntotal == len(chunks)
+
+    # print("FAISS and JSON matched successfully!")
+
+    
