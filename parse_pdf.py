@@ -1,5 +1,5 @@
 import os
-os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
+# os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
 import json
 from pathlib import Path
 from docling.document_converter import DocumentConverter
@@ -14,7 +14,7 @@ from docling.datamodel.base_models import DocumentStream
 from storage import list_files, read_file, save_json 
 
 PDF_DIR =  Path(__file__).resolve().parent / "PDFs/"
-_n = 2 # parse how many PDFs this time
+_n = 70 # parse how many PDFs this time
 OUTPUT_DIR = "databases_qwen/chunked_reports/"
 
 
@@ -51,6 +51,8 @@ def parse_pdf():
     converter = DocumentConverter()
 
     for pdf in PDF_DIR.glob("*.pdf"):
+        if pdf.stem == "674a255d82495ef40189645697460801193e5a2d":
+            continue
 
         if len(parsed_sha1s) >= _n:
             break
@@ -62,7 +64,7 @@ def parse_pdf():
             continue
 
         print(f"\n[{len(parsed_sha1s) + 1}/{_n}] Processing: {pdf.name}",flush=True)
-        
+
         result = converter.convert(pdf)
         document = result.document
         # document.save_as_json(f"{pdf.stem}docling_debug.json")

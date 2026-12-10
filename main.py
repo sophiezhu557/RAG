@@ -37,10 +37,18 @@ class RAGState(TypedDict, total=False):
     message: str | None
     rewrite_usage: TokenUsage
     generation_usage: TokenUsage
+    retrieval_method: str
+    use_query_rewrite: bool
 
 
 def query_rewritting_node(state: RAGState):
     question = state["question"]
+
+    if not state.get("use_query_rewrite", True):
+        return {
+            "rewritten_query": question,
+            "rewrite_usage": TokenUsage()
+        }
     
     rewritten_query, usage = rewrite_query(question, state["company_query_list"], llm)
     
@@ -57,7 +65,8 @@ def retrieval_node(state: RAGState):
                     query=state["rewritten_query"],
                     indexed_companies=state["indexed_companies"],
                     databases=databases,
-                    top_k=5
+                    top_k=5,
+                    method=state.get("retrieval_method", "dense")
                 )
     }
 
@@ -125,7 +134,9 @@ app = builder.compile()
 
 
 # ————————————————————————————————————————————————————————————————
-def run_rag(question):
+def run_rag(question,
+            retrieval_method="dense",
+            use_query_rewrite=True):
     companies = identify_companies(question, company_mapping)
 
     if not companies:
@@ -161,7 +172,9 @@ def run_rag(question):
     result = app.invoke({
         "question": question,
         "company_query_list": companies,
-        "indexed_companies": indexed
+        "indexed_companies": indexed,
+        "retrieval_method": retrieval_method,
+        "use_query_rewrite": use_query_rewrite
     })
 
     message = " ".join(
@@ -183,25 +196,26 @@ def run_rag(question):
 
 #  Test
 if __name__ == "__main__":
-    question = " ".join(sys.argv[1:])
+    question = (
+        "Did Downer EDI Limited announce "
+        "a share buyback plan in the annual report?"
+    )
 
-    if not question:
-        question = "What was TSX_Y' revenue in 2022?"
+    result = run_rag(
+        question,
+        retrieval_method="keyword",
+        use_query_rewrite=False
+    )
 
-    result = run_rag(question)
-
-    print("\nMatched companies:")
-    print(result.company_query_list) # result 是一个 Pydantic Model 对象
-
-    print("\nRetrieved chunks:")
-    for company, chunks in result.selected_chunks.items():
-        for chunk in chunks:
-            print(
-                f"{company} | Page {chunk.page} | "
-                f"Score {chunk.score:.4f}"
-            )
-            print(chunk.text[:300])
-            print("-" * 50)
-
-    print("\nFinal Answer:")
     print(result.final_answer)
+    print(result.rewrite_usage)
+    print(result.generation_usage)
+
+    for company, chunks in result.selected_chunks.items():
+
+        print(company)
+
+        for chunk in chunks:
+            print(f"Page: {chunk.page}")
+            print(f"Score: {chunk.score:.4f}")
+            print(chunk.text[:300])

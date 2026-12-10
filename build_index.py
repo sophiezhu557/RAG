@@ -41,7 +41,7 @@ def build_databases(*,force: bool = False):
 
     # 3. Build indexes
     indexed_sha1s = []
-    for json_path in json_files:
+    for json_path in required_jsons:
         sha1 = Path(json_path).stem
         faiss_path = f"{FAISS_DIR}{sha1}.faiss"
 

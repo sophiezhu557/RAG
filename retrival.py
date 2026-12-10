@@ -5,6 +5,8 @@ from schemas import DocumentChunk, RetrievedChunk
 from storage import list_files, load_faiss, load_json
 from time import perf_counter
 from concurrent.futures import ThreadPoolExecutor #用于并行加载vectors
+import re
+from rank_bm25 import BM25Okapi
 
 
 load_dotenv()
@@ -90,7 +92,7 @@ def load_required_databases(indexed_companies, databases, max_workers=4):
     print(f"Total loading time: {perf_counter() - start:.2f}s")
 
 
-# 2. Generate query embedding
+# For dense search: Generate query embedding
 def embed_query(query):
     return model.encode_query(
         [query],
@@ -99,16 +101,84 @@ def embed_query(query):
     )
 
 
+def dense_search(query_vector, index, top_k):
+    scores, indices = index.search(query_vector, k=top_k)
+    return [
+        (int(idx), float(score))
+        for idx, score in zip(indices[0], scores[0]) 
+    ]
+
+
+# For BM25
+def tokenize(text):
+    return re.findall(r"\b\w+\b", text.lower())
+
+
+def build_bm25(chunks):
+    tokenized_corpus = [tokenize(chunk.text) for chunk in chunks]
+    if not any(tokenized_corpus):
+        return None
+    return BM25Okapi(tokenized_corpus)
+
+
+def get_bm25(database):
+    if "bm25" not in database:
+        database["bm25"] = build_bm25(database["chunks"])
+    return database["bm25"]
+
+
+def bm25_search(query, database, top_k):
+    bm25 = get_bm25(database)
+    query_tokens = tokenize(query)
+    if bm25 is None or not query_tokens:
+        return []
+    
+    scores = bm25.get_scores(query_tokens)
+
+    # 保留存在关键词匹配的 chunks
+    results = []
+    for idx, frequencies in enumerate(bm25.doc_freqs):
+        if set(query_tokens).intersection(frequencies): # 检查 Query 和 Chunk 有没有共同的单词。
+            results.append((idx, float(scores[idx])))
+
+    results.sort(key=lambda x: x[1], reverse=True)
+    return results[:top_k]
+
+
+def rrf(dense_results, bm25_results, top_k=5, k=60):
+    rrf_scores = {}
+
+    for rank, (idx, score) in enumerate(dense_results):
+        if idx not in rrf_scores:
+            rrf_scores[idx] = 0
+        rrf_scores[idx] += 1 / (k + rank)
+
+    for rank, (idx, score) in enumerate(bm25_results):
+        if idx not in rrf_scores:
+            rrf_scores[idx] = 0
+        rrf_scores[idx] += 1 / (k + rank)
+
+    results = list(rrf_scores.items())
+    results.sort(key=lambda x: x[1], reverse=True)
+    return results[:top_k]
+
+
 # 3. Vector search and parent page retrieval
 def retrieve(
     query,
     indexed_companies,
     databases,
-    top_k=5):
+    top_k=5,
+    method = "dense"):
 
-    query_vector = embed_query(query)
+    if method not in {"dense", "keyword", "bm25", "hybrid"}:
+        raise ValueError(f"Unsupported method: {method}")
+
     selected_chunks = {}
     load_required_databases(indexed_companies, databases)
+
+    if method in {"dense", "hybrid"}:
+        query_vector = embed_query(query)
 
     for company in indexed_companies:
         company_name = company["company_name"]
@@ -117,10 +187,36 @@ def retrieve(
         index = databases[file_sha1]["index"]
         chunks = databases[file_sha1]["chunks"]
 
-        scores, indices = index.search(query_vector, k=top_k)
+        if method == "dense":
+            results = dense_search(
+                query_vector,
+                index,
+                top_k)
+            
+        elif method == "keyword":
+            results = bm25_search(
+                query,
+                databases[file_sha1],
+                top_k
+            )
+
+        elif method == "hybrid":
+            candidate_k = top_k * 4
+            dense_result = dense_search(
+                query_vector,
+                index,
+                candidate_k)
+            bm25_result = bm25_search(
+                query,
+                databases[file_sha1],
+                candidate_k)
+            results = rrf(
+                dense_result,
+                bm25_result,
+                top_k=top_k)
 
         selected_chunks.setdefault(company_name, [])
-        for idx, score in zip(indices[0], scores[0]):
+        for idx, score in results:
             if idx == -1:
                 continue
             chunk = chunks[int(idx)]
@@ -131,9 +227,7 @@ def retrieve(
                 id = chunk.id,
                 score = float(score)
             )
-            
             selected_chunks[company_name].append(selected_chunk)
-
     return selected_chunks       
 
 
@@ -147,8 +241,8 @@ if __name__ == "__main__":
     databases = {}
 
     # Load once
-    company_mapping = load_company_mapping(available_sha1s)
-
+    company_mapping = load_company_mapping()
+    
     # # Test query
     queries = ["What was Compagnie Financière Tradition's reported consolidated revenue in 2022?",
              "reported consolidated revenue in 2022."]
@@ -158,10 +252,15 @@ if __name__ == "__main__":
                 company_mapping
             )
     
+    indexed_companies = [
+            company for company in company_list
+            if company["sha1"] in available_sha1s
+        ]
+    
     for query in queries:
         context = retrieve(
             query=query,
-            indexed_companies=company_list,
+            indexed_companies=indexed_companies,
             top_k=5,
             databases=databases
         )

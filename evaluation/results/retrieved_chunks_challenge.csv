@@ -1,0 +1,519 @@
+question_id,user_input,company,sha1,page,chunk_id,score,text
+1,"For Ziff Davis, Inc., what was the value of Cloud storage capacity (TB) at the end of the period listed in annual report? If data is not available, return 'N/A'.","Ziff Davis, Inc.",ecabab4934d4b80570c4bb3b8e35b7476694b3fb,133,670,0.42011868953704834,"Transition Services Agreement - Schedule B
+| Service | Cost | End Date |
+| - | - | - |
+| Consensus to provide reasonable access to the historical documents of J2 Cloud Services, Inc. (or other former entities/divisions of Ziff Davis Inc.) currently stored in the Consensus Iron Mountain accounts and only as needed for legitimate business purposes. Any such access by each Party will be subject to reasonable security protocols. | 50/50 split of the costs and expenses for all Iron Mountain accounts in use to store historical information of J2 Cloud Services, LLC or any other legacy Ziff Davis, Inc. entity/division, as amended by any additions or reductions made with mutual agreement of the Parties. | End of Term |
+| Consensus Finance team to provide reasonable assistance and historical knowledge as necessary for Ziff Davis Finance team to complete Great Plains reports. | N/A | November 30, 2022 |
+| Ziff Davis to provide on-site inventory and asset verification assistance to Consensus in support of determining a complete | Charges or reasonable out-of- pocket costs and expenses | November 30, 2022 |"
+1,"For Ziff Davis, Inc., what was the value of Cloud storage capacity (TB) at the end of the period listed in annual report? If data is not available, return 'N/A'.","Ziff Davis, Inc.",ecabab4934d4b80570c4bb3b8e35b7476694b3fb,61,293,0.38437438011169434,"(In thousands)
+|  | Year ended December 31, - 2022 | Year ended December 31, - 2021 | Year ended December 31, - 2020 |
+| - | - | - | - |
+| Comprehensive income | $ 35,606 | $ 494,298 | $ 142,324 |"
+1,"For Ziff Davis, Inc., what was the value of Cloud storage capacity (TB) at the end of the period listed in annual report? If data is not available, return 'N/A'.","Ziff Davis, Inc.",ecabab4934d4b80570c4bb3b8e35b7476694b3fb,59,284,0.37476733326911926,"(In thousands, except share and per share amounts)
+|  | December 31, - 2022 | December 31, - 2021 |
+| - | - | - |
+| Accumulated other comprehensive loss | (85,373) | (57,222) |
+| TOTAL STOCKHOLDERS' EQUITY | 1,892,611 | 1,967,732 |
+| TOTAL LIABILITIES AND STOCKHOLDERS' EQUITY | $ 3,533,270 | $ 3,770,280 |
+See Notes to Consolidated Financial Statements"
+1,"For Ziff Davis, Inc., what was the value of Cloud storage capacity (TB) at the end of the period listed in annual report? If data is not available, return 'N/A'.","Ziff Davis, Inc.",ecabab4934d4b80570c4bb3b8e35b7476694b3fb,141,693,0.36239615082740784,"CONSENSUS CLOUD SOLUTIONS, INC.
+/s/ Vithia Aubee Vithia Aubee
+Dated: January 3, 2023 Chief Legal Officer"
+1,"For Ziff Davis, Inc., what was the value of Cloud storage capacity (TB) at the end of the period listed in annual report? If data is not available, return 'N/A'.","Ziff Davis, Inc.",ecabab4934d4b80570c4bb3b8e35b7476694b3fb,88,457,0.35553911328315735,"B2B Back-up and Voice Asset Sales
+During the year ended December 31, 2021, the Company committed to a plan to sell its B2B Backup business as it was determined to be a non-core business. The B2B Backup business met the held for sale criteria, and accordingly, the assets and liabilities were presented as held for sale on the Consolidated Statement Balance Sheets at March 31, 2021 and June 30, 2021. The business was recorded within the Cybersecurity and Martech reportable segment. During the second quarter of 2021, the Company received an offer to purchase the B2B Backup business and management determined that the fair value of the business less cost to sell was lower than its carrying amount. As a result, the Company recorded an impairment to goodwill of $32.6 million during the year ended December 31, 2021, which is presented in 'Goodwill impairment on business"" on the Consolidated Statement of Operations. Refer to Note 9 - Goodwill and Intangible Assets. On September 17, 2021, in a cash transaction, the Company sold the B2B Backup business."
+12,"Did Downer EDI Limited announce a share buyback plan in the annual report? If there is no mention, return False.",Downer EDI Limited,0a61a353b1ea9fd9b8f63b60239634ca3007d58f,97,445,0.4724045395851135,"D4. Employee discount share plan
+No shares were issued under the Employee Discount Share Plan during the years ended 30 June 2022 and 30 June 2021.
+<!-- image -->"
+12,"Did Downer EDI Limited announce a share buyback plan in the annual report? If there is no mention, return False.",Downer EDI Limited,0a61a353b1ea9fd9b8f63b60239634ca3007d58f,144,673,0.41416501998901367,"Dividend reinvestment plan
+Downer's Dividend Reinvestment Plan (DRP) is a mechanism to allow shareholders to increase their shareholding in the Company without the usual costs associated with share acquisitions, such as brokerage. Details of the DRP are available from the Company's website or the Easy Update website at www.computershare.com.au/easyupdate/dow."
+12,"Did Downer EDI Limited announce a share buyback plan in the annual report? If there is no mention, return False.",Downer EDI Limited,0a61a353b1ea9fd9b8f63b60239634ca3007d58f,22,81,0.4121302664279938,"Employee Discount Share Plan (ESP)
+An ESP was instituted in June 2005. In accordance with the provisions of the plan, as approved by shareholders at the 1998 Annual General Meeting, permanent full-time and parttime employees of Downer EDI Limited and its subsidiary companies who have completed six months service may be invited to participate.
+No shares were issued under the ESP during the years ended 30 June 2022 or 30 June 2021.
+There are no performance rights or performance options, in relation to unissued shares, that are outstanding."
+12,"Did Downer EDI Limited announce a share buyback plan in the annual report? If there is no mention, return False.",Downer EDI Limited,0a61a353b1ea9fd9b8f63b60239634ca3007d58f,63,254,0.4088665843009949,"Consolidated Statement of Changes in Equity
+| 2021 $'m | Issued capital | Reserves | Retained earnings | Total attributable to owners of the parent | Non- controlling interest | Total |
+| - | - | - | - | - | - | - |
+| Vested executive incentive share transactions | 4.5 | (4.5) | - | - | - | - |
+| Share-based employee benefits expense | - | (0.4) | - | (0.4) | - | (0.4) |
+| Income tax relating to share-based transactions during the year | - | 1.2 | - | 1.2 | - | 1.2 |
+| Group on-market share buy-back | (24.8) | - | - | (24.8) | - | (24.8) |
+| Acquisition of non-controlling interest (net of tax) | - | 9.2 | - | 9.2 | (140.9) | (131.7) |
+| Payment of dividends (i) | - | - | (68.9) | (68.9) | (1.4) | (70.3) |
+"
+12,"Did Downer EDI Limited announce a share buyback plan in the annual report? If there is no mention, return False.",Downer EDI Limited,0a61a353b1ea9fd9b8f63b60239634ca3007d58f,14,43,0.40194663405418396,"Debt and bonding
+The Group's performance bonding facilities totalled $1,964.7 million at 30 June 2022 with $591.8 million undrawn. There is sufficient available capacity to support the ongoing operations of the Group.
+As at 30 June 2022, the Group had liquidity of $1.9 billion comprising cash balances of $738.5 million and undrawn committed debt facilities of $1.2 billion.
+1. Downer undertook a Non-renounceable Pro-rata Entitlement Offer, for which the uses included the funding of payroll remediation costs and legal settlements of New Zealand building works.
+A buyback of Downer's shares was announced to the market on 27 April 2021 and the buyback commenced on 8 June 2021. During the year ended 30 June 2022, a total of 24,002,597 shares were purchased for total consideration of $142.6 million. Since announcement, $167.4 million has been spent on the buyback program with 28,365,995 shares bought back.
+The Group continues to be rated BBB (Stable) by Fitch Ratings."
+13,"What was the Gross margin (%) for Armadale Capital Plc according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",Armadale Capital Plc,a85dba6c75031912d56a811637f803ba4ddeb257,22,69,0.3416970372200012,"Consolidated Statement of Comprehensive Income For the year ended 31 December 2022
+|  | Note | 2022 - £'000 | 2021 - £'000 |
+| - | - | - | - |
+| Basic and diluted loss per share | 9 | (0.04) | (0.07) |
+The notes on pages 29 to 48 form part of the financial statements."
+13,"What was the Gross margin (%) for Armadale Capital Plc according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",Armadale Capital Plc,a85dba6c75031912d56a811637f803ba4ddeb257,22,68,0.3266405761241913,"Consolidated Statement of Comprehensive Income For the year ended 31 December 2022
+|  | Note | 2022 - £'000 | 2021 - £'000 |
+| - | - | - | - |
+| Administrative expenses |  | (309) | (330) |
+| Change in fair value of investments | 11 | 103 | 8 |
+| Operating loss |  | (206) | (322) |
+| Finance costs |  | - | (11) |
+| Loss before taxation | 5 | (206) | (333) |
+| Taxation | 8 | - | - |
+| Loss after taxation |  | (206) | (333) |
+| Other comprehensive income |  |  |  |
+| Items that may be reclassified to profit or loss: |  |  |  |
+| Exchange differences on translating foreign entities |  | 252 | (61) |
+| Total comprehensive profit/(loss) attributable to the equity holders of the parent company |  | 46 | (394) |
+| Loss per share attributable to the equity holders of the parent company |  | Pence | Pence |
+"
+13,"What was the Gross margin (%) for Armadale Capital Plc according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",Armadale Capital Plc,a85dba6c75031912d56a811637f803ba4ddeb257,24,73,0.30677899718284607,"At 31 December 2022
+|  | Note | 2022 £'000 | 2021 £'000 |
+| - | - | - | - |
+| Shares to be issued | 17 | 286 | 286 |
+| Share option and warrant reserve | 17 | 362 | 925 |
+| Retained earnings | 17 | (22,228) | (22,553) |
+| Total equity |  | 6,897 | 5,839 |
+| Current liabilities |  |  |  |
+| Trade and other payables | 13 | 74 | 57 |
+| Total liabilities |  | 74 | 57 |
+| Total equity and liabilities |  | 6,971 | 5,896 |
+The Company has taken advantage of the exemption conferred by section 408 of Companies Act 2006 from presenting its own statement of comprehensive income. A loss after taxation of £238,000 (2020: £383,000) has been included in the financial statements of the parent company.
+The notes on pages 29 to 48 form part of the financial statements."
+13,"What was the Gross margin (%) for Armadale Capital Plc according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",Armadale Capital Plc,a85dba6c75031912d56a811637f803ba4ddeb257,41,133,0.2781327962875366,"8. Taxation
+A deferred tax asset of approximately £2,338,000 (2021: £2,279,000) has not been recognised owing to the uncertainty over the timing of future recoverability. The Group has total carried forward tax losses of £9,422,000 (2021: £9,113,000). The headline rate of UK Corporation Tax increased to 25% from April 2023."
+13,"What was the Gross margin (%) for Armadale Capital Plc according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",Armadale Capital Plc,a85dba6c75031912d56a811637f803ba4ddeb257,40,129,0.27369189262390137,"5. Loss before tax
+This is stated after charging:
+|  | 2022 £'000 | 2021 £'000 |
+| - | - | - |
+| Directors' emoluments - fees | 123 | 129 |
+| Auditors' remuneration: |  |  |
+| Fees payable to the Company's auditors for the audit of the Group and Company financial statements | 28 | 25 |
+| Fees payable to the Company's auditors for taxation compliance services | 3 | 3 |
+| and after crediting: |  |  |
+| Change in fair value of investments | 103 | 8 |"
+17,"Did Bionano Genomics, Inc. mention any mergers or acquisitions in the annual report? If there is no mention, return False.","Bionano Genomics, Inc.",5a24fa827d172a7669eca206b2a5f47c2b19b48d,33,156,0.5324282050132751,"Acquisitions, joint ventures and other strategic transactions could disrupt or otherwise harm our business and may cause dilution to our stockholders.
+As part of our growth strategy, we have acquired and may continue to acquire other businesses, products or technologies as well as pursue strategic alliances, joint ventures, technology licenses or investments in complementary businesses or assets. We may not be able to locate or make suitable acquisitions on acceptable terms, and future acquisitions may not be effectively and profitably integrated into our business. Our failure to successfully complete the integration of any business or assets that we acquire could have an adverse effect on our prospects, business activities, cash flow, financial condition, results of operations and stock price. Integration challenges may include the following:
+- disruption in our relationships with our pre-acquisition customers, distributors or suppliers, or in the relationships of our acquired businesses with their pre-acquisition customers, distributors or suppliers, as a result of such a transaction;
+- unanticipated expenses and liabilities related to acquired companies or assets;
+- disputes with the seller(s) of any acquired companies or assets or litigation with the seller(s) or third parties resulting from acquired companies or assets;
+- difficulties integrating acquired personnel, technologies, operations and legal compliance obligations into our existing business;"
+17,"Did Bionano Genomics, Inc. mention any mergers or acquisitions in the annual report? If there is no mention, return False.","Bionano Genomics, Inc.",5a24fa827d172a7669eca206b2a5f47c2b19b48d,113,587,0.5257136821746826,"BioDiscovery Acquisition
+In October 2021, the Company, Starship Merger Sub I, Inc., a wholly owned subsidiary of the Company (""BioDiscovery Merger Sub I""), Starship Merger Sub II, LLC, a California limited liability company (""BioDiscovery Merger Sub II""), BioDiscovery, Inc., a California corporation (""Former BioDiscovery""), and Soheil Shams, solely in his capacity as the securityholders' representative, entered into an Agreement and Plan of Merger (the ""BioDiscovery Merger Agreement""), pursuant to which the Company agreed to acquire Former BioDiscovery. Pursuant to the terms and conditions of the BioDiscovery Merger Agreement, BioDiscovery Merger Sub I merged with and into Former BioDiscovery (""BioDiscovery Merger I""), whereupon the separate corporate existence of BioDiscovery Merger Sub I ceased, with Former BioDiscovery continuing as the surviving corporation of BioDiscovery Merger I and a wholly owned subsidiary of the Company. Immediately after BioDiscovery Merger I, pursuant to the terms and conditions of the BioDiscovery Merger Agreement, Former BioDiscovery merged with and into BioDiscovery Merger Sub II (""BioDiscovery Merger II""), whereupon the separate corporate existence of Former BioDiscovery ceased, with BioDiscovery Merger Sub II continuing as the surviving company of BioDiscovery Merger II and a wholly owned subsidiary of the Company."
+17,"Did Bionano Genomics, Inc. mention any mergers or acquisitions in the annual report? If there is no mention, return False.","Bionano Genomics, Inc.",5a24fa827d172a7669eca206b2a5f47c2b19b48d,34,157,0.4926379919052124,"Acquisitions, joint ventures and other strategic transactions could disrupt or otherwise harm our business and may cause dilution to our stockholders.
+- diversion of management time and focus from operating our business to acquisition integration challenges;
+- increases in our expenses and reductions in our cash available for operations and other uses;
+- possible write-offs or impairment charges relating to acquired businesses or assets;
+- difficulties developing and marketing new products, technologies and services or integrating new products, technologies and services into our commercial plan;
+- entering markets in which we have limited or no prior experience; and
+- coordinating our efforts throughout various localities and time zones.
+Foreign acquisitions involve unique risks in addition to those mentioned above, including those related to integration of operations across different cultures and languages, currency risks and the particular economic, political and regulatory risks associated with specific countries."
+17,"Did Bionano Genomics, Inc. mention any mergers or acquisitions in the annual report? If there is no mention, return False.","Bionano Genomics, Inc.",5a24fa827d172a7669eca206b2a5f47c2b19b48d,111,582,0.49077513813972473,"Purigen Acquisition
+In November 2022, the Company, Mazdan Merger Sub, Inc., a wholly owned subsidiary of the Company (""Purigen Merger Sub""), Purigen and Shareholder Representative Services LLC, solely in its capacity as the securityholders' representative, entered into an Agreement and Plan of Merger (the ""Purigen Merger Agreement"") pursuant to which the Company agreed to acquire Purigen. Pursuant to the terms and conditions of the Purigen Merger Agreement, Purigen Merger Sub merged with and into Purigen, whereupon the separate corporate existence of Purigen Merger Sub ceased, with Purigen continuing as the surviving corporation of such merger and a wholly owned subsidiary of the Company. Purigen's isotachophoresis (ITP) technology is expected to expand and accelerate the adoption of OGM."
+17,"Did Bionano Genomics, Inc. mention any mergers or acquisitions in the annual report? If there is no mention, return False.","Bionano Genomics, Inc.",5a24fa827d172a7669eca206b2a5f47c2b19b48d,34,160,0.45917028188705444,"Acquisitions, joint ventures and other strategic transactions could disrupt or otherwise harm our business and may cause dilution to our stockholders.
+Although we conducted extensive business, financial and legal due diligence in connection with our evaluation of our recent acquisitions, our due diligence investigations may not have identified every matter that could adversely affect our business, operating results and financial condition, and such investigations may have identified matters that, in the opinion of our management based on information available at the time, bore an acceptable level of risk that they, individually or in the aggregate, might or might not adversely affect our business, operating results or financial condition. We may be unable to adequately address the financial, legal and operational risks introduced by our recent acquisitions and may have difficulty developing experience with the industries in which Lineagen, BioDiscovery and/or Purigen operate. Accordingly, we cannot guarantee that our recent acquisitions will yield the results we have anticipated and unforeseen complexities and expenses may arise. In addition, we may not achieve the revenues, growth prospects and synergies expected from these recent acquisitions, and any such benefits we do achieve may not offset our increased costs, resulting in a potential impairment of goodwill or other assets that were acquired. For any future acquisitions, we may similarly be unable to achieve revenue, growth prospects and synergies in a manner consistent with our expectations. Our failure to do so could adversely affect our business, operating results and financial condition."
+24,"What is the total number of employees let go by Downer EDI Limited according to the annual report? If data is not available, return 'N/A'.",Downer EDI Limited,0a61a353b1ea9fd9b8f63b60239634ca3007d58f,25,93,0.44192689657211304,"A challenging but productive year
+During the period our executive team have continued to improve the portfolio by:
+- § Completing the exit of the Open Cut Mining East and Otraco businesses, delivering on the strategy to exit capital-intensive businesses and significantly decreasing the Group's carbon emissions profile
+- § Completing the exit of the Hospitality businesses, improving the Group's resilience and reducing volatility
+- § Acquiring Fowlers Asphalting in Victoria's Gippsland
+- § Completing the sale of our Rosehill Asphalt Plant and the construction of our new world leading replacement plant.
+Many of the activities that Downer's people perform every day have potential risks and ensuring they remain safe is of paramount importance. Downer's Lost Time Injury Frequency Rate for the year was 0.82 and the Total Recordable Injury Frequency Rate was 2.35. Sadly, a long-term Downer employee in New Zealand died in May 2022 following a fall at work. Although the cause of death is not yet known, Downer has treated this as a workplace fatality. Downer operates in sectors that are exposed to high-risk activities and, while we have a history of strong safety performance, we are determined to learn from this loss. The health and safety of our people is Downer's number one priority.
+The impact of divestments or acquisitions on executive remuneration can be significant. The Board's overarching concern is to ensure executives:"
+24,"What is the total number of employees let go by Downer EDI Limited according to the annual report? If data is not available, return 'N/A'.",Downer EDI Limited,0a61a353b1ea9fd9b8f63b60239634ca3007d58f,48,190,0.4195990562438965,"9.1 Notice and termination payments
+Executives are on contracts with no fixed end date.
+The following table captures the notice periods applicable to termination of the employment of executives.
+|  | Termination notice period by Downer | Termination notice period by employee | Termination payments payable under contract |
+| - | - | - | - |
+| Managing Director | 12 months | 6 months | 12 months |
+| Other Executives | 12 months | 6 months | 12 months |
+Termination payments are calculated based upon total fixed remuneration at the date of termination. No payment is made for termination due to gross misconduct."
+24,"What is the total number of employees let go by Downer EDI Limited according to the annual report? If data is not available, return 'N/A'.",Downer EDI Limited,0a61a353b1ea9fd9b8f63b60239634ca3007d58f,49,195,0.4096379280090332,"9.2 Managing Director and Chief Executive Officer of Downer's employment agreement
+| Termination | Mr Fenn can resign: |
+| - | - |
+|  | If Downer terminates Mr Fenn's employment on account of redundancy, in addition to the notice (or payment in lieu of notice) required to be given by Downer, Mr Fenn will receive a payment in recognition of his past services equivalent to 12 months' fixed remuneration. |
+|  | If Mr Fenn resigns he will be subject to a six-month post-employment restraint in certain areas where the Downer Group operates, where he is restricted from working for competitive businesses. |
+| Other | The agreement contains provisions regarding leave entitlements, duties, confidentiality, intellectual property, moral rights and other facilitative and ancillary clauses. It also contains provisions regarding corporate governance and a provision dealing with the Corporations Act 2001 (Cth) limits on termination benefits to be made to Mr Fenn. |"
+24,"What is the total number of employees let go by Downer EDI Limited according to the annual report? If data is not available, return 'N/A'.",Downer EDI Limited,0a61a353b1ea9fd9b8f63b60239634ca3007d58f,97,445,0.4070439636707306,"D4. Employee discount share plan
+No shares were issued under the Employee Discount Share Plan during the years ended 30 June 2022 and 30 June 2021.
+<!-- image -->"
+24,"What is the total number of employees let go by Downer EDI Limited according to the annual report? If data is not available, return 'N/A'.",Downer EDI Limited,0a61a353b1ea9fd9b8f63b60239634ca3007d58f,45,179,0.40237241983413696,"7.4.3 Adjustments made to incentive calculations for major transactions and significant items
+- § Completing the exit of the Open Cut Mining East and Otraco businesses, delivering on the strategy to exit capital-intensive businesses and significantly decreasing the Group's carbon emissions profile
+- § Completing the exit of the Hospitality businesses, improving the Group's resilience and reducing volatility
+- § Acquiring Fowlers Asphalting in Victoria's Gippsland
+- § Completing the sale of our Rosehill Asphalt Plant and the construction of a world-leading replacement plant.
+The Board assessed the impact of COVID-19 and severe wet weather on executive performance KPIs and formed the view that the executive was likely to achieve at least target earnings performance in 2022, in the absence of those impacts.
+After extensive deliberation of these issues and the Company's financial and non-financial performance, the Board determined it important and appropriate to exercise discretion to award an STI outcome of 65% for the executives, which is between threshold and target. In keeping with policy, 50% of these awards are deferred.
+In assessing the appropriate level of award the Board has balanced the challenging environment for shareholders and the strong competition for talent and retention across Australia and New Zealand, which is unparalleled in recent years."
+41,"What is the total number of employees let go by KP Tissue Inc. according to the annual report? If data is not available, return 'N/A'.",KP Tissue Inc.,d14ae2b6284e48b5c1e6659a0a5863d84697b3b9,2,2,0.42882439494132996,"2,700
+EMPLOYEES
+9
+<!-- image -->
+PRODUCTION FACILITIES"
+41,"What is the total number of employees let go by KP Tissue Inc. according to the annual report? If data is not available, return 'N/A'.",KP Tissue Inc.,d14ae2b6284e48b5c1e6659a0a5863d84697b3b9,19,62,0.3577156662940979,"Shutdown of Certain Memphis Plant Production Assets
+On November 14, 2022, KPLP announced that certain older and inefficient production assets would be shut down at its plant in Memphis in January 2023. The plant, operated by KPLP's subsidiary KTG, announced the shutdown of production assets including a LDC paper machine and six converting lines. The shutdown of these assets was determined to be in the best interests of operating efficiencies and profitability of the Memphis plant, and high quality facial tissue and premium TAD products will continue to be produced at the plant. Total restructuring costs of $3.3 million are expected, of which $2.6 million was recorded in the consolidated statement of comprehensive income in Fiscal 2022, with the remaining $0.7 million expected to be recorded in 2023. As of December 31, 2022, $2.3 million was recorded in accrued liabilities in the consolidated statement of financial position."
+41,"What is the total number of employees let go by KP Tissue Inc. according to the annual report? If data is not available, return 'N/A'.",KP Tissue Inc.,d14ae2b6284e48b5c1e6659a0a5863d84697b3b9,46,206,0.3519371747970581,"SHARE INFORMATION
+Pursuant to the Limited Partnership Agreement, KPLP may issue an unlimited number of KPLP Units. Following the Reorganization, on January 1, 2023 (refer to Business Highlights, Corporate Reorganization for additional details), KPLP was dissolved and wound up (the Dissolution). Pursuant to the Shareholders' Agreement, Kruger Products is authorized to issue an unlimited number of common shares and an unlimited number of Kruger Products Common Shares. As of March 9, 2023, there were 72,572,012 Kruger Products Common Shares issued and outstanding."
+41,"What is the total number of employees let go by KP Tissue Inc. according to the annual report? If data is not available, return 'N/A'.",KP Tissue Inc.,d14ae2b6284e48b5c1e6659a0a5863d84697b3b9,3,5,0.347817987203598,"NET LOSS OF $56.9 MILLION COMPARED TO NET INCOME OF $42.0 MILLION IN 2021
+<!-- image -->"
+41,"What is the total number of employees let go by KP Tissue Inc. according to the annual report? If data is not available, return 'N/A'.",KP Tissue Inc.,d14ae2b6284e48b5c1e6659a0a5863d84697b3b9,12,31,0.34266144037246704,"PROGRESS MADE IN 2022
+13% REDUCTION IN SCOPE 1+2 GHG EMISSIONS (1)
+38% REDUCTION OF WATER CONSUMPTION (1)
+3% REDUCTION IN VIRGIN PLASTICS PACKAGING IN BRANDED PRODUCTS (2)
+100% THIRD-PARTY CERTIFIED FIBERS
+66% IMPROVEMENT IN EMPLOYEE HEALTH &amp; SAFETY (3)
+230+ THIRD PARTY CERTIFIED PRODUCTS
+(1) Intensity-based versus 2009 Benchmark
+(2) Intensity-based versus 2020 Benchmark
+(3) OSHA Total incidence Rate since 2015 Benchmark"
+44,"What was the Dividend per share (in USD) for Ritchie Bros. Auctioneers Incorporated according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",Ritchie Bros. Auctioneers Incorporated,78c71282723c2d66216cbba13183d19349d302b8,117,560,0.5944984555244446,"Declared and Paid
+|  | Declaration date | Dividend per share | Record date | Total dividends | Payment date |
+| - | - | - | - | - | - |
+| Year ended December 31, 2021: |  |  |  |  |  |
+| Fourth quarter 2020 | January 22, 2021 | $ 0.2200 | February 12, 2021 | $ 24,181 | March 5, 2021 |
+| First quarter 2021 | May 7, 2021 | 0.2200 | May 26, 2021 | 24,279 | June 16, 2021 |
+| Second quarter 2021 | August 4, 2021 | 0.2500 | August 25, 2021 | 27,607 | September 15, 2021 |
+| Third quarter 2021 | November 3, 2021 | 0.2500 | November 24, 2021 | 27,652 | December 15, 2021 |
+"
+44,"What was the Dividend per share (in USD) for Ritchie Bros. Auctioneers Incorporated according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",Ritchie Bros. Auctioneers Incorporated,78c71282723c2d66216cbba13183d19349d302b8,117,561,0.594226598739624,"Declared and Paid
+|  | Declaration date | Dividend per share | Record date | Total dividends | Payment date |
+| - | - | - | - | - | - |
+| Year ended December 31, 2020: |  |  |  |  |  |
+| Fourth quarter 2019 | January 24, 2020 | $ 0.2000 | February 14, 2020 | $ 21,905 | March 6, 2020 |
+| First quarter of 2020 | May 6, 2020 | 0.2000 | May 27, 2020 | 21,681 | June 17, 2020 |
+| Second quarter of 2020 | August 5, 2020 | 0.2200 | August 26, 2020 | 24,053 | September 16, 2020 |
+| Third quarter 2020 | November 4, 2020 | 0.2200 | November 25, 2020 | 24,098 | December 16, 2020 |"
+44,"What was the Dividend per share (in USD) for Ritchie Bros. Auctioneers Incorporated according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",Ritchie Bros. Auctioneers Incorporated,78c71282723c2d66216cbba13183d19349d302b8,117,559,0.5857628583908081,"Declared and Paid
+|  | Declaration date | Dividend per share | Record date | Total dividends | Payment date |
+| - | - | - | - | - | - |
+| Year ended December 31, 2022: |  |  |  |  |  |
+| Fourth quarter 2021 | January 21, 2022 | $ 0.2500 | February 11, 2022 | $ 27,659 | March 4, 2022 |
+| First quarter 2022 | May 6, 2022 | 0.2500 | May 27, 2022 | 27,693 | June 17, 2022 |
+| Second quarter 2022 | August 3, 2022 | 0.2700 | August 24, 2022 | 29,932 | September 14, 2022 |
+| Third quarter 2022 | November 2, 2022 | 0.2700 | November 23, 2022 | 29,935 | December 14, 2022 |
+"
+44,"What was the Dividend per share (in USD) for Ritchie Bros. Auctioneers Incorporated according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",Ritchie Bros. Auctioneers Incorporated,78c71282723c2d66216cbba13183d19349d302b8,57,269,0.5792378187179565,"Dividend Information
+We declared and paid a regular cash dividend of $0.25 per common share for the quarters ended September 30, 2021, December 31, 2021, and March 31, 2022. We declared and paid regular cash dividends of $0.27 per common share for the quarter ended June 30, 2022 and September 30, 2022. We have declared, but not yet paid, a dividend of $0.27 per common share for the quarter ended December 31, 2022. All dividends that we pay are ""eligible dividends"" for Canadian income tax purposes unless indicated otherwise."
+44,"What was the Dividend per share (in USD) for Ritchie Bros. Auctioneers Incorporated according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",Ritchie Bros. Auctioneers Incorporated,78c71282723c2d66216cbba13183d19349d302b8,117,557,0.5252716541290283,"Dividends
+In January 2023, the Company announced that it expects its Board of Directors to approve the issuance of a one-time special dividend to the Company's shareholders in the amount of $1.08 per common share, which will be payable to holders of record as of a preclosing record date of the proposed IAA acquisition to be determined with the consent of the TSX and contingent on the closing of the proposed IAA acquisition (Note 4)."
+52,"Did Ritchie Bros. Auctioneers Incorporated mention any ongoing litigation or regulatory inquiries? If there is no mention, return False.",Ritchie Bros. Auctioneers Incorporated,78c71282723c2d66216cbba13183d19349d302b8,37,159,0.5211506485939026,"ITEM 3: LEGAL PROCEEDINGS
+We have no material legal proceedings pending, other than ordinary routine litigation incidental to the business, and we do not know of any material proceedings contemplated by governmental authorities."
+52,"Did Ritchie Bros. Auctioneers Incorporated mention any ongoing litigation or regulatory inquiries? If there is no mention, return False.",Ritchie Bros. Auctioneers Incorporated,78c71282723c2d66216cbba13183d19349d302b8,1,2,0.4143022894859314,"Ritchie Bros. Auctioneers Incorporated
+Indicate by check mark whether the registrant (1) has filed all reports required to be filed by Section 13 or 15(d) of the Securities Exchange Act of 1934 during the preceding 12 months (or for such shorter period that the registrant was required to file such reports), and (2) has been subject to such filing requirements for the past 90 days. Yes ☑ No ☐
+Indicate by check mark whether the registrant has submitted electronically every Interactive Data File required to be submitted pursuant to Rule 405 of Regulation S-T (§ 232.405 of this chapter) during the preceding 12 months (or for such shorter period that the registrant was required to submit such files). Yes ☑ No ☐
+Indicate by check mark whether the registrant is a large accelerated filer, an accelerated filer, a non-accelerated filer, smaller reporting company, or an emerging growth company. See the definitions of ""large accelerated filer"", ""accelerated filer"", ""smaller reporting company"", and ""emerging growth company"" in Rule 12b-2 of the Exchange Act.:
+Large accelerated filer ☑
+- [ ] Accelerated filer ☐
+- [ ] Non-accelerated filer ☐"
+52,"Did Ritchie Bros. Auctioneers Incorporated mention any ongoing litigation or regulatory inquiries? If there is no mention, return False.",Ritchie Bros. Auctioneers Incorporated,78c71282723c2d66216cbba13183d19349d302b8,26,103,0.3941044807434082,"Our future expenses may increase significantly and our operations and ability to expand may be limited as a result of licenses, laws and regulations governing auction sites, environmental protection, international trade and other matters.
+A variety of federal, provincial, state and local laws, rules and regulations throughout the world apply to our business, relating to, among other things, tax and accounting rules, the auction business, imports and exports of equipment, property ownership laws, licensing, worker safety, privacy and security of customer information, land use and the use, storage, discharge and disposal of environmentally sensitive materials. Complying with revisions to laws, rules and regulations could result in an increase in expenses and a deterioration of our financial performance. Failure to comply with applicable laws, rules and regulations could result in substantial liability to us, suspension or cessation of some or all of our operations, restrictions on our ability to expand at present locations or into new locations, requirements for the acquisition of additional equipment or other significant expenses or restrictions."
+52,"Did Ritchie Bros. Auctioneers Incorporated mention any ongoing litigation or regulatory inquiries? If there is no mention, return False.",Ritchie Bros. Auctioneers Incorporated,78c71282723c2d66216cbba13183d19349d302b8,130,621,0.38977280259132385,"ITEM 9C: DISCLOSURE REGARDING FOREIGN JURISDICTIONS THAT PREVENT INSPECTIONS
+None."
+52,"Did Ritchie Bros. Auctioneers Incorporated mention any ongoing litigation or regulatory inquiries? If there is no mention, return False.",Ritchie Bros. Auctioneers Incorporated,78c71282723c2d66216cbba13183d19349d302b8,1,3,0.3891792595386505,"Ritchie Bros. Auctioneers Incorporated
+- [ ] Smaller reporting company ☐
+- [ ] Emerging growth company ☐
+If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐
+Indicate by check mark whether the registrant has filed a report on and attestation to its management's assessment of the effectiveness of its internal control over financial reporting under Section 404(b) of the Sarbanes-Oxley Act (15 U.S.C. 7262(b)) by the registered public accounting firm that prepared or issued its audit report. ☑
+If securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements. ☐
+Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant's executive officers during the relevant recovery period pursuant to § 240.10D-1(b). ☐
+Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Exchange Act). Yes ☐ No ☑"
+66,"Which leadership positions changed at Kelly Partners Group Holdings Limited in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",Kelly Partners Group Holdings Limited,c8af22dbedd95ee719273792e5964ab8bbba17b2,4,6,0.48643022775650024,"Directors
+The following persons were directors of Kelly Partners Group Holdings Limited during the whole of the financial year and up to the date of this report, unless otherwise stated:
+Brett Kelly - Chairman Stephen Rouvray - Deputy Chairman Ryan Macnamee Paul Kuchta Ada Poon
+Lawrence Cunningham (appointed 1 July 2022)"
+66,"Which leadership positions changed at Kelly Partners Group Holdings Limited in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",Kelly Partners Group Holdings Limited,c8af22dbedd95ee719273792e5964ab8bbba17b2,14,63,0.48290249705314636,"Matters subsequent to the end of the financial year
+Appointment of Non-Executive Independent Director
+On 1 July 2022, Lawrence Cunningham was appointed Non-Executive Independent Director.
+<!-- image -->"
+66,"Which leadership positions changed at Kelly Partners Group Holdings Limited in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",Kelly Partners Group Holdings Limited,c8af22dbedd95ee719273792e5964ab8bbba17b2,25,113,0.43357357382774353,"Kelly Partners Group Holdings Limited Directors' report 30 June 2022
+<!-- image -->
+KELLY PARTNERS GROUP HOLDINGS LIMITED
+This report is made in accordance with a resolution of directors, pursuant to section 298(2)(a) of the Corporations Act 2001. On behalf of the directors
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ Brett Kelly
+Executive Chairman and Chief Executive Officer
+1 August 2022 Sydney"
+66,"Which leadership positions changed at Kelly Partners Group Holdings Limited in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",Kelly Partners Group Holdings Limited,c8af22dbedd95ee719273792e5964ab8bbba17b2,65,310,0.43330687284469604,"Key management personnel
+Disclosures relating to key management personnel are set out in note 31 and the remuneration report included in the directors' report.
+<!-- image -->"
+66,"Which leadership positions changed at Kelly Partners Group Holdings Limited in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",Kelly Partners Group Holdings Limited,c8af22dbedd95ee719273792e5964ab8bbba17b2,84,390,0.4325166344642639,"Appointment of Non-Executive Independent Director
+On 1 July 2022, Lawrence Cunningham was appointed Non-Executive Independent Director."
+67,"Did Trinity Place Holdings Inc. mention any mergers or acquisitions in the annual report? If there is no mention, return False.",Trinity Place Holdings Inc.,e229fc9f5c694e93b02ac312c231607a04e3e528,11,51,0.3514365553855896,"Competition for new acquisitions and investments may reduce the number of opportunities available to us and increase the costs of those acquisitions and investments.
+We face competition for acquisition and investment opportunities from other investors, particularly those investors who are willing to incur more leverage. This competition may adversely affect us by subjecting us to the following risks:
+- an inability to acquire a desired property because of competition from other well-capitalized real estate investors, many of whom have greater resources than us, including publicly traded and privately held REITs, private real estate funds, domestic and foreign financial institutions, life insurance companies, sovereign wealth funds, pension trusts, partnerships and individual investors; and
+- an increase in the purchase price for the acquisition of such property.
+If we are unable to successfully acquire or invest in additional properties, our ability to grow our business would be adversely affected. In addition, increases in the cost of acquisition opportunities could adversely affect our results of operations."
+67,"Did Trinity Place Holdings Inc. mention any mergers or acquisitions in the annual report? If there is no mention, return False.",Trinity Place Holdings Inc.,e229fc9f5c694e93b02ac312c231607a04e3e528,11,52,0.35098910331726074,"We face risks associated with acquisitions of and investments in new properties.
+We may acquire interests in properties, individual properties and portfolios of properties. Our acquisition and investment activities may be exposed to, and their success may be adversely affected by, the following risks:
+- we may be unable to finance acquisitions, investments and developments of properties, including with respect to raising capital to contribute as equity, on favorable terms or at all;
+- we may be unable to complete proposed acquisitions or other transactions due to an inability to meet required closing conditions;
+- we may expend funds on, and devote management time to, opportunities which we do not complete, and which may include non-refundable deposits;
+- we may be unable to lease our acquired properties on the same terms as contemplated as part of our underwriting;
+- properties that we acquire or in which we invest may fail to perform as we expected;
+- our estimates of the costs we incur in renovating, improving, developing or redeveloping acquired properties may be inaccurate;
+- we may not be able to obtain adequate insurance coverage for acquired properties; and
+- we may be unable to quickly and efficiently integrate new acquisitions, investments and developments, particularly acquisitions of portfolios of properties, into our existing operations, and therefore our results of operations and financial condition could be adversely affected."
+67,"Did Trinity Place Holdings Inc. mention any mergers or acquisitions in the annual report? If there is no mention, return False.",Trinity Place Holdings Inc.,e229fc9f5c694e93b02ac312c231607a04e3e528,17,80,0.32393187284469604,"Our charter documents and Delaware law could prevent a takeover that stockholders consider favorable and could also reduce the market price of our stock.
+Our certificate of incorporation and bylaws and Delaware law contain provisions that could delay or prevent a change in control of us. These provisions could also make it more difficult for stockholders to elect directors and take other corporate actions. In addition to the matters identified in the risk factors above relating to the provisions of our certificate of incorporation, these provisions include:
+- a classified board of directors with two-year staggered terms;
+- limitations in our certificate of incorporation on acquisitions and dispositions of our common stock designed to protect our NOLs and certain other tax attributes; and
+- authorization for blank check preferred stock, which could be issued with voting, liquidation, dividend and other rights superior to our common stock.
+These and other provisions in our certificate of incorporation and bylaws and under Delaware law could discourage potential takeover attempts, reduce the price that investors might be willing to pay in the future for shares of common stock and result in the market price of the common stock being lower than it would be without these provisions."
+67,"Did Trinity Place Holdings Inc. mention any mergers or acquisitions in the annual report? If there is no mention, return False.",Trinity Place Holdings Inc.,e229fc9f5c694e93b02ac312c231607a04e3e528,41,198,0.3063999116420746,"Item 15. EXHIBITS AND FINANCIAL STATEMENT SCHEDULES
+| (a)(1) | Financial Statements filed as part of this Annual Report on Form 10-K: |  |
+| - | - | - |
+| (a)(2) | List of Financial Statement Schedules filed as part of this Annual Report on Form 10-K: |  |
+|  | Schedule III - Consolidated Real Estate and Accumulated Depreciation | F-29 |
+|  | Schedules other than those listed are omitted as they are not applicable or the required information has been included in the financial statements or notes thereto. |  |
+| (a)(3) | Exhibits |  |
+| 2.1 | Modified Second Amended Joint Chapter 11 Plan of Reorganization of Syms Corp. and its Subsidiaries (incorporated by reference to Exhibit 99.1 of the Form 8-K filed by us on September 6, 2012) |  |
+| 2.2 | Agreement and Plan of Merger by and between Syms Corp. and Trinity Place Holdings Inc. dated September 14, 2012 (incorporated by reference to Exhibit 2.1 of the Form 8-K12G3 filed by us on September 19, 2012) |  |
+"
+67,"Did Trinity Place Holdings Inc. mention any mergers or acquisitions in the annual report? If there is no mention, return False.",Trinity Place Holdings Inc.,e229fc9f5c694e93b02ac312c231607a04e3e528,12,53,0.2940901517868042,"We are subject to the risks associated with joint ventures.
+We formed a joint venture with a third party to acquire and operate the 250 North 10 th property located in Brooklyn, New York. We may become involved in additional joint ventures in the future with respect to current or future properties. Joint venture investments may involve risks not otherwise present for investments made or owned solely by us, including the possibility that our joint venture partner might become bankrupt, or may take action contrary to our instructions, requests, policies or objectives. Other risks of joint venture investments include impasse on decisions, such as a sale, because neither we nor a joint venture partner would have full control over the joint venture, activities conducted by a partner that have a negative impact on the joint venture or us, and disputes with our partner."
+78,"Did Empire Company Limited announce any changes to its dividend policy in the annual report? If there is no mention, return False.",Empire Company Limited,8f5e29eea4f4a3e944707c71148439ca1fd4b2d8,93,497,0.4036703407764435,"Dividend Record and Payment Dates for Fiscal 2023
+| Record Date | Payment Date |
+| - | - |
+| July 15, 2022 | July 29, 2022 |
+| October 14, 2022* | October 31, 2022* |
+| January 13, 2023* | January 31, 2023* |
+| April 14, 2023* | April 28, 2023* |
+
+* Subject to approval by the Board of Directors."
+78,"Did Empire Company Limited announce any changes to its dividend policy in the annual report? If there is no mention, return False.",Empire Company Limited,8f5e29eea4f4a3e944707c71148439ca1fd4b2d8,92,485,0.39852041006088257,"SUPPLEMENTARY INFORMATION - UNAUDITED
+| Year Ended (1) | 2022 | 2021 | 2020 | 2019 | 2018 | 2017 | 2016 | 2015 | 2014 | 2013 | 2012 |
+| - | - | - | - | - | - | - | - | - | - | - | - |
+| Net earnings (loss) (3) | 2.80 | 2.60 | 2.15 | 1.42 | 0.59 | 0.58 | (7.78) | 1.51 | 0.98 | 1.86 | 1.66 |
+| Adjusted net earnings (3) | 2.80 | 2.60 | 2.20 | 1.50 | 1.27 | 0.70 | 1.50 | 1.84 | 1.62 | 1.91 | 1.58 |
+| Dividends |  |  |  |  |  |  |  |  |  |  |  |
+"
+78,"Did Empire Company Limited announce any changes to its dividend policy in the annual report? If there is no mention, return False.",Empire Company Limited,8f5e29eea4f4a3e944707c71148439ca1fd4b2d8,61,322,0.38704541325569153,"(Y) FINANCE AND DIVIDEND INCOME
+Finance income and expenses are reported on an accrual basis using the effective interest method. Dividend income is recognized when the right to receive payment has been established."
+78,"Did Empire Company Limited announce any changes to its dividend policy in the annual report? If there is no mention, return False.",Empire Company Limited,8f5e29eea4f4a3e944707c71148439ca1fd4b2d8,39,212,0.3736250698566437,"Designation for Eligible Dividends
+""Eligible dividends"" receive favourable treatment for income tax purposes. To be considered an eligible dividend, a dividend must be designated as such at the time of payment.
+Empire has, in accordance with the administrative position of CRA, included the appropriate language on its website to designate the dividends paid by Empire as eligible dividends unless otherwise designated."
+78,"Did Empire Company Limited announce any changes to its dividend policy in the annual report? If there is no mention, return False.",Empire Company Limited,8f5e29eea4f4a3e944707c71148439ca1fd4b2d8,2,3,0.35979554057121277,"Financial Highlights
+| ($ in millions, except per share amounts) | 53 weeks ended May 7, 2022 | 52 weeks ended May 1, 2021 | 52 weeks ended May 2, 2020 |
+| - | - | - | - |
+| per share (fully diluted) | 2.80 | 2.60 | 2.15 |
+| Book value per common share (1) | 18.82 | 16.30 | 14.51 |
+| Dividends per share | 0.60 | 0.52 | 0.48 |
+SALES
+($ in billions)
+6.4%
+10-year CAGR (3)
+4.9%
+5-year CAGR
+<!-- image -->
+ADJUSTED EBITDA (1)
+($ in millions)
+10.5%
+10-year CAGR
+23.9%
+5-year CAGR
+<!-- image -->
+ADJUSTED
+NET EARNINGS (1)(2)
+($ in millions)
+8.7%
+10-year CAGR
+31.3%
+5-year CAGR
+<!-- image -->
+DIVIDENDS
+($ per share)
+7.2%
+10-year CAGR
+7.9%
+5-year CAGR
+<!-- image -->"
+79,"Which leadership positions changed at Duni Group in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",Duni Group,e7a45fed0d7ebfd13a524e7fcc443318bac654e2,78,404,0.5275512933731079,"Group Management
+During the year, Group Management, including the CEO, consisted of nine persons. At the beginning of the year, Mats Lindroth was EVP for the BioPak business area and Linus Lemark was EVP for the Duni business area. Manfred Haagarten was the EVP of the ""Commercial Central &amp; South"" sales organization, while Nicklas Bengtsson was the EVP of the ""Commercial NorthEast &amp; West"" sales organization. In September, the management team underwent a slight reorganization and Manfred Haagarten was initially made temporary EVP for all of Commercial in all regions, before the role was made permanent in November. In September, Nicklas Bengtsson became EVP of the BioPak business area and Mats Lindroth took on a new role as Senior Advisor to focus on the BioPak Group, with its head office in Australia and its subsidiaries. In December, he was elected Chairman of the Board of Directors of the new ownership structure of BioPak Pty Ltd. As of January 2023, he is Senior Advisor and reports to the CEO, but is no longer part of the management team. In early January 2023, Marielle Noble, EVP Strategic Development, IT and Communication, announced that she is leaving Duni. As of January 1, 2023, Group Management therefore consists of 7 people, including the CEO.
+<!-- image -->"
+79,"Which leadership positions changed at Duni Group in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",Duni Group,e7a45fed0d7ebfd13a524e7fcc443318bac654e2,75,382,0.4484465420246124,"Corporate Governance
+- Adoption of income statements and balance sheets
+- That no dividend be paid for the fiscal year 2021
+- Discharge from liability for the directors and CEO
+- That the Board shall comprise five directors without alternates
+- Re-election of all Board members: Thomas Gustafsson, Pauline Lindwall, Morten Falkenberg, Sven Knutsson and Pia Marions
+- Thomas Gustafsson was elected the Chairman of the Board
+- The re-election of PwC as auditors
+- Changed remuneration to the Board; the Chairman of the Board shall receive SEK 590,000 (578,000) and all other directors shall each receive SEK 315,000 (309,000)
+- Changed remuneration of SEK 128,000 (125,000) to the chairman of the Audit Committee and SEK 60,000 (59,000) to other members of the Audit Committee
+- Changed remuneration of SEK 67,000 (65,000) to the chairman of the Remuneration Committee and SEK 31,000 (30,000) to other members of the Remuneration Committee"
+79,"Which leadership positions changed at Duni Group in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",Duni Group,e7a45fed0d7ebfd13a524e7fcc443318bac654e2,77,402,0.4470524787902832,"CEO
+Robert Dackeskog has been Chief Executive Officer since January 1, 2021. The Board of Directors has established an instruction for the work and role of the Chief Executive Officer. The CEO is responsible for the day-to-day management of the Group's operations in accordance with guidelines issued by the Board of Directors.
+As of December 31, 2022, Robert Dackeskog holds 16,500 shares in i Duni AB. He does not have any ownership interest in companies with which the Group has significant commercial relations. Further information regarding the CEO is provided in Note 16 of the Annual Report."
+79,"Which leadership positions changed at Duni Group in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",Duni Group,e7a45fed0d7ebfd13a524e7fcc443318bac654e2,77,398,0.44535648822784424,"Board remuneration for the May 2022 - April 2023 period
+The Remuneration Committee held three meetings in 2022 and comprises three members: Pauline Lindwall (Chairman), Thomas Gustafsson and Morten Falkenberg. The CEO attends the meetings, except for matters regarding his own remuneration, as does the EVP People &amp; Culture, who serves as secretary at meetings of the Remuneration Committee."
+79,"Which leadership positions changed at Duni Group in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",Duni Group,e7a45fed0d7ebfd13a524e7fcc443318bac654e2,30,108,0.43951505422592163,"Leadership is key to achieving the goals
+In 2022, the updated strategy began to be translated into action, and a number of new activities and work methods have been launched to support this. One important component in achieving the goals is to train managers and employees to handle uncertainty and the rapid rate of change in the world around us. Leadership training courses have therefore been a primary focus area in People &amp; Culture."
+85,"What was the value of E-commerce active customer accounts of Mosaic Brands Limited at the end of the period listed in annual report? If data is not available, return 'N/A'.",Mosaic Brands Limited,12bff07b957b1c8f8cad9d917ca18005720cce9b,9,12,0.41225072741508484,"A UNIQUE MARKET
+While Mosaic Brands has undertaken significant structural change across the business, we continued over the past 12 months to ensure the safety of our customers and teams come first. During this pandemic we have stayed firm on this point.
+The arrival of the Omicron variant further tested our resolve on this and I am proud that we again did not waver from putting safety before financials.
+As Richard has highlighted in his report, those customers are the greatest risk segment, the most cautious and had the least access to Government stimulus, most notably JobKeeper, during this pandemic.
+The Group lost just under 50,000 trading days during the first half of the year with up to 650 stores closed every week from July to end October.
+As we had seen with previous lockdowns, the Group rebounded swiftly as the customer quickly returned resulting in the Group achieving comparable store growth of +1% for the half. This was the third half in a row to post positive comp store growth seeing the Group deliver an $8 million EBITDA* profit for the half.
+Post the lockdowns ending in October the Group delivered a strong Christmas result and carried positive momentum as it entered 2022 calendar year and looked forward to a solid and somewhat normalised second half."
+85,"What was the value of E-commerce active customer accounts of Mosaic Brands Limited at the end of the period listed in annual report? If data is not available, return 'N/A'.",Mosaic Brands Limited,12bff07b957b1c8f8cad9d917ca18005720cce9b,5,3,0.3878341019153595,"DIGITAL HIGHLIGHTS
+GROUP ONLINE REVENUE $M
+
+<!-- image -->
+3RD PARTY PRODUCT SALES $M
+<!-- image -->
+3RD PARTY PRODUCT SKUs ('000)
+
+<!-- image -->
+*EBITDA is a non-AASB financial measure, defined for the purposes of this document as earnings before interest, tax, depreciation, amortisation, non-recurring income/expenditure and certain non-cash items such as share based payments and unrealised foreign exchange gains/losses and excludes restructure and acquisition costs and has been adjusted to normalise the impact of AASB16 accounting treatment.
+<!-- image -->"
+85,"What was the value of E-commerce active customer accounts of Mosaic Brands Limited at the end of the period listed in annual report? If data is not available, return 'N/A'.",Mosaic Brands Limited,12bff07b957b1c8f8cad9d917ca18005720cce9b,9,13,0.381897509098053,"A UNIQUE MARKET
+However, the onset of the Omicron variant at the end of December was by far the most difficult episode of the pandemic as our customers in particular entered a self-imposed lockdown.
+The rapid spread of this variant created enhanced concern across our customer segment and impacted January to April heavily. This self-imposed lockdown slowly starting to alleviate as May progressed but not to the level needed to offset the impacts seen in the January to April period. However this positive trend continued to gain momentum with June growing to be the strongest month for the half and delivered a 11% comparable growth for the month.
+During the second half, the Group reduced margins to drive sales in order to stimulate conversion and ensure a clean and correct stock position to enter FY23. As a result, the Group delivered -4.5% comparable store growth for the half and -1.7% for the full year.
+Although our customer sector has been the most impacted by the pandemic, they still remain an influential part of the retail sector.
+Average consumption per Australian household aged 55 years and above has grown nearly twice as fast as the average of other households in recent years.
+Households aged 55-64 consumed more on average ($123,000) than those aged 35-44 ($111,000)."
+85,"What was the value of E-commerce active customer accounts of Mosaic Brands Limited at the end of the period listed in annual report? If data is not available, return 'N/A'.",Mosaic Brands Limited,12bff07b957b1c8f8cad9d917ca18005720cce9b,6,4,0.36995571851730347,"REPORT CHAIRMAN'S
+UNPREDICTABILITY HAS BEEN THE ONLY CONSTANT OF THE LAST FINANCIAL YEAR.
+After Mosaic Brands returned to its track record of profitability in FY21, the new financial year began with renewed confidence before it was faced with a new wave of COVID related lockdowns and associated store closures across Australia and New Zealand.
+Mosaic undertook a capital raise to bolster its balance sheet to address this and despite losing just under 50,000 trading days, ended the first half of FY22 with an $8 million EBITDA* and new $49 million credit facility in place with the Commonwealth Bank.
+The Group went into the key Christmas trading period well positioned and with the reasonable expectation that the progressive lifting of Government lockdowns would boost future trading.
+The emergence of the Omicron variant of the virus unfortunately, changed that.
+Our customers are resilient but also highly attuned and cautious to adverse news or events.
+Almost immediately following the emergence and spread of Omicron over the Christmas / New Year period in-store foot traffic fell dramatically and our concerned customers undertook a self-imposed lockdown.
+As Scott will detail in his report, though there was a continued upsurge in online sales, with 952 stores nationally, the fall in store traffic impacted the Group heavily.
+The expectation was, as had occurred a year earlier, that as COVID restrictions eased many of our customers would return to store within a few weeks."
+85,"What was the value of E-commerce active customer accounts of Mosaic Brands Limited at the end of the period listed in annual report? If data is not available, return 'N/A'.",Mosaic Brands Limited,12bff07b957b1c8f8cad9d917ca18005720cce9b,24,33,0.3624248504638672,"EZIBUY
+EziBuy is a leading online department store in the apparel and homeware category, mailing over 15 million catalogues annually and processing more than 1.4 million orders a year to customers in Australia and New Zealand.
+ONLINE VISITS
+
+<!-- image -->
+<!-- image -->
+<!-- image -->
+<!-- image -->
+21,300,000
+EMAIL
+2,000,000
+STORES 6
+MEMBERS 2,700,000
+EZIBUY.COM.AU EZIBUY.COM.NZ
+<!-- image -->"
+90,"Which leadership positions changed at Crombie REIT in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",Crombie REIT,14fa568899745270c4ff2c10073f97f2c2e7764b,4,11,0.4707764685153961,"Message from the Chair
+Under Don's leadership over the past 13.5 years, Crombie has achieved outstanding results and significant growth. He leaves the REIT in a far stronger position than when he arrived. On behalf of the entire Board of Trustees, we would like to thank Don for his many contributions to Crombie and we wish him well in his retirement. After the extensive CEO succession process, the Board hired Mark Holly as Crombie's new President &amp; CEO, and we are looking forward to working together. Mark joins Crombie from Empire, and has a successful track record of over 20 years of leadership in the real estate industry, including extensive experience in development, and his knowledge of both Crombie and Empire is a valuable asset. He values communication, collaboration, and relationships, and aligns well with Crombie's guiding values, paving the way to continue delivering on the successful strategy that has made Crombie one of Canada's top-performing REITs."
+90,"Which leadership positions changed at Crombie REIT in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",Crombie REIT,14fa568899745270c4ff2c10073f97f2c2e7764b,6,18,0.4516089856624603,"On March 1, 2023 Mark Holly became Crombie's President and CEO after Don Clow's retirement. As CEO for 2022, Don reflects here on the year's results, followed by an introduction from Mark.
+New Leadership: For 13.5 years, I've had the privilege of serving as Crombie's President and CEO. I feel immense pride in the organization from which I'm retiring. We've achieved incredible success with top-quartile total Unitholder return. We evolved from a regional landlord into a national owner, operator, and developer of great properties across Canada. Our strategic relationship with Empire has become a more impactful driver of growth over the last five years and has empowered many mutually beneficial opportunities. Our balance sheet is"
+90,"Which leadership positions changed at Crombie REIT in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",Crombie REIT,14fa568899745270c4ff2c10073f97f2c2e7764b,4,12,0.44973570108413696,"Message from the Chair
+The role of the Board is to oversee Crombie's longterm strategy with white-glove governance, and we are fortunate to have an extraordinary group of dedicated Trustees committed to this work. In last year's report, we welcomed Michael Vels to our board. Later in 2022, we welcomed two additions to the Board, Michael Waters, Chief Executive Officer of the Minto Group, and Heidi Jamieson-Mills, Senior Vice President of Finance, Reporting and Treasury at Empire. Michael brings over 25 years of experience in real estate finance, investment and development, and financial advisory services, while Empire-appointed Heidi contributes a wealth of financial knowledge and a deep understanding of Empire to the Board. I look forward to working with and learning from both Michael and Heidi and welcome their contributions."
+90,"Which leadership positions changed at Crombie REIT in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",Crombie REIT,14fa568899745270c4ff2c10073f97f2c2e7764b,7,21,0.4371744394302368,"Moving Forward Together
+Leading this organization is an incredible privilege, and I'm honoured to take on this role. Don and I have been great partners over the years, and he guided Crombie's people and results with a steady hand. I'd like to congratulate him on his successful leadership and wish him all the best on a well-deserved retirement.
+To our Unitholders, I thank you for your ongoing belief in Crombie and look forward to the opportunity to meet you at our Annual General Meeting in May.
+Sincerely,
+Mark Holly President &amp; Chief Executive Officer
+
+<!-- image -->"
+90,"Which leadership positions changed at Crombie REIT in the reporting period? If data is not available, return 'N/A'. Give me the title of the position.",Crombie REIT,14fa568899745270c4ff2c10073f97f2c2e7764b,7,19,0.4217972159385681,"Senior Leadership Team
+<!-- image -->
+<!-- image -->
+一
+Mark Holly President &amp; Chief Executive Officer
+John Barnoski Executive Vice President, Corporate Development
+strong, as are our fundamentals, and we are well positioned to weather any economic storms we may face over the next few years or accelerate growth initiatives. The Crombie team is guided by a strong set of values, and I know this team will continue to enhance neighbourhoods across Canada through long-term sustainable growth.
+Crombie's new President &amp; CEO, Mark Holly, will lead this team to ongoing growth and success. Mark joins Crombie from Empire, where he led the firm's real estate business and had the opportunity to collaborate closely with the Crombie executive leadership team on a range of successful initiatives that have generated substantial value for both companies. I have no doubt in the future of this fantastic team in Mark's very capable hands.
+Lastly, I would like to thank our Unitholders for your support over the last 13.5 years. Your confidence in our team and the evolution of our strategy is meaningful and appreciated.
+Sincerely,
+Don Clow FCPA, FCA Former President &amp; Chief Executive Officer
+
+<!-- image -->
+Clinton Keay Chief Financial Officer &amp; Secretary
+
+<!-- image -->
+<!-- image -->
+<!-- image -->
+Arie Bitton Executive Vice President, Leasing &amp; Operations
+
+<!-- image -->"
+91,"Did Mosaic Brands Limited mention any mergers or acquisitions in the annual report? If there is no mention, return False.",Mosaic Brands Limited,12bff07b957b1c8f8cad9d917ca18005720cce9b,13,25,0.37068235874176025,"DAVID WILSHIRE
+NON-EXECUTIVE DIRECTOR
+David has over 20 years' experience in principal investment, mergers and acquisitions and capital markets.
+He is co-head of Alceon's Private Equity business and has been a member of the Alceon investment team since the firm was founded in 2010. David sits on the board of Cheap as Chips Discount Stores, one of Alceon's other retail sector portfolio investments. Prior to Alceon, David held roles within the corporate finance group of Babcock &amp; Brown and the investment banking divisions of Goldman Sachs and Macquarie Group.
+QUALIFICATIONS: David holds a Bachelor of Commerce from Monash University and is a Member of the Australian Institute of Company Directors.
+SPECIAL RESPONSIBILITIES: Member of the Remuneration and Nomination Committee and Chair of the Audit and Risk Committee."
+91,"Did Mosaic Brands Limited mention any mergers or acquisitions in the annual report? If there is no mention, return False.",Mosaic Brands Limited,12bff07b957b1c8f8cad9d917ca18005720cce9b,70,211,0.3544420599937439,"Key estimates and judgements to account for business combinations
+On 5 September 2016, the Group acquired 100% of the shares of the Pretty Girl Fashion Group (PGFG). The brands within the Pretty Girl Fashion Group include Rockmans, W. Lane and beme. An independent valuation of the brand names acquired as part of the transaction resulted in a total brand valuation of $36,300,000.
+On 2 July 2018, the Group acquired the Millers, Autograph, Rivers, Crossroads and Katies brands from the Specialty Fashion Group through a business combination (collectively known as MARCK). An independent valuation of the brand names acquired as part of the transaction resulted in a total brand valuation of $20,900,000 with value attributable to all brands except Crossroads.
+The fair value of the acquired Brands was determined based upon the relief from royalty method at acquisition date. The royalty rates used in the valuation were based on rates observed in the market. Brand names are assessed as having an indefinite useful life. The indefinite useful life reflects management's intention to continue to operate these brands to generate net cash inflows into the foreseeable future."
+91,"Did Mosaic Brands Limited mention any mergers or acquisitions in the annual report? If there is no mention, return False.",Mosaic Brands Limited,12bff07b957b1c8f8cad9d917ca18005720cce9b,40,55,0.32362812757492065,"EziBuy acquisition
+On 14 April 2022 the Group gained shareholder approval through an extraordinary general meeting to exercise the option granted by Alceon Retail in the prior year to acquire the remaining 49.9% of shares in EziBuy for the exercise price of $11,000,000. The completion payment was subsequently made on 20 June 2022. The purchase of EziBuy will see the Group continue its online growth as customers move towards online channels which has seen a significant shift over the past 2 years."
+91,"Did Mosaic Brands Limited mention any mergers or acquisitions in the annual report? If there is no mention, return False.",Mosaic Brands Limited,12bff07b957b1c8f8cad9d917ca18005720cce9b,12,23,0.3167475163936615,"Joined the Board in November 2014
+SCOTT EVANS
+CEO, MANAGING DIRECTOR
+Scott has over 25 years' experience in international retailing leading both private and public companies. Scott started in the United Kingdom with Marks &amp; Spencer before transitioning to Managing Director of Greenwoods Menswear (150 store chain) where Scott orchestrated the sale of the business to Chinese brand Bosideng. Scott moved to Australia and joined Specialty Fashion Group leading both Millers (largest ladies' specialty business in the country with a 400 store chain) and Crossroads (150 store chain) at the time. Scott then transitioned to the role of CEO at Bras N Things under the BBRC Group.
+In 2014 Scott was appointed Chief Executive Officer of Noni B (220 store chain) who in 2016 led the acquisition of the Pretty Girl Fashion Group (378 store chain) which held brands such as Rockmans, W.Lane and beme. In 2018 Scott then led the acquisition of the Millers, Autograph, Rivers, Crossroads and Katies brands (832 store chain) from the Specialty Fashion Group to create a 9 branded Group now known as Mosaic Brands.
+QUALIFICATIONS: Scott holds a BTEC National Diploma in Business and Finance."
+91,"Did Mosaic Brands Limited mention any mergers or acquisitions in the annual report? If there is no mention, return False.",Mosaic Brands Limited,12bff07b957b1c8f8cad9d917ca18005720cce9b,58,139,0.2953532636165619,"Principles of Consolidation
+The consolidated financial statements incorporate the assets and liabilities of all subsidiaries of Mosaic Brands Limited as at 3 July 2022. Mosaic Brands Limited and its subsidiaries together are referred to in these financial statements as the 'Consolidated Entity'.
+Subsidiaries are all those entities over which the consolidated entity has control. The consolidated entity controls an entity when the consolidated entity is exposed to, or has rights to, variable returns from its involvement with the entity and has the ability to affect those returns through its power to direct the activities of the entity. Subsidiaries are fully consolidated from the date on which control is transferred to the consolidated entity. They are de-consolidated from the date that control ceases.
+Intercompany transactions, balances and unrealised gains on transactions between entities in the consolidated entity are eliminated. Unrealised losses are also eliminated unless the transaction provides evidence of the impairment of the asset transferred. Accounting policies of subsidiaries have been changed where necessary to ensure consistency with the policies adopted by the consolidated entity"
+93,"What was the value of Number of active software licenses of Rapid7 at the end of the period listed in annual report? If data is not available, return 'N/A'.",Rapid7,99cd0edaf5bfb233e5f46ee55af837de0b725274,91,2054,0.33341237902641296,"�&� �72&. �37,216
+.=: ;DAADL&gt;C&lt; I67A: HJBB6G&gt;O:H &gt;C;DGB6I&gt;DC 67DJI HID8@ DEI&gt;DC 68I&gt;K&gt;IN 9JG&gt;C&lt; I=: G:EDGI&gt;C&lt; E:G&gt;D9H�"
+93,"What was the value of Number of active software licenses of Rapid7 at the end of the period listed in annual report? If data is not available, return 'N/A'.",Rapid7,99cd0edaf5bfb233e5f46ee55af837de0b725274,107,2256,0.3173363208770752,"Rapid7
+120 Causeway St
+#400 Boston, MA 02114 +1 617.247.1717
+Website: www.rapid7.com
+This Annual Report contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995 regarding future events and our future results that are based on our current expectations, estimates, forecasts, and projections about our business, our results of operations, the industry in which we operate and the beliefs and assumptions of our management. All statements contained herein, other than statements of historical fact, could be deemed forward-looking including, but are not limited to, statements regarding our growth strategy, our future market opportunities and demand for our offerings, the evolution of our solutions and product portfolio, growing macroeconomic uncertainty, unstable market and economic conditions, the ability of our products and professional services to correctly detect vulnerabilities, competition in the markets in which we operate, market growth, our ability to innovate and manage our growth, our ability to integrate acquired companies, as well as plans for future offerings and delivery to customers."
+93,"What was the value of Number of active software licenses of Rapid7 at the end of the period listed in annual report? If data is not available, return 'N/A'.",Rapid7,99cd0edaf5bfb233e5f46ee55af837de0b725274,2,5,0.3023165762424469,"Fellow Stockholders,
+As we look forward to the rest of 2023, our team at Rapid7 remains focused as ever on closing the security achievement gap and creating a more secure digital future for all. We will continue to execute on strong secular demand and adapt to changing market conditions. We remain obsessed with understanding customer dynamics and using this knowledge to engineer the most innovative and value-added offerings. And as we march towards our goal of being a ""Rule of 40"" company, we remain committed to achieving this success alongside all our stakeholders - employees, customers, communities, and stockholders.
+Thank you for your support over the past year and looking forward, as we continue our journey to provide better security experiences and outcomes for all.
+With warm regards,
+Corey Thomas Chairman &amp; CEO Rapid7
+
+<!-- image -->"
+93,"What was the value of Number of active software licenses of Rapid7 at the end of the period listed in annual report? If data is not available, return 'N/A'.",Rapid7,99cd0edaf5bfb233e5f46ee55af837de0b725274,91,2056,0.30057650804519653,"�&� �72&. �37,216
+|  | (:3D7E | ,7;9:F76 �H7D397 �J7D5;E7 %D;57 | ,7;9:F76 �H7D397 '7?3;@;@9 �A@FD35FG3> !;87 �;@ K73DE� | �99D793F7 �@FD;@E;5 +3>G7 �;@ F:AGE3@6E� |
+| - | - | - | - | - |
+| )JIHI6C9>C< 6H D; �:8:B7:G ��� ���� ������������� | ��������� | ����� |  | � ������� |
+| !G6CI:9 ������������������������������������������������������������� | T | T |  |  |
+| �M:G8>H:9 ���������������������������������������������������������� | ��������� | ���� |  | � ������ |
+| DG;:>I:9�86C8:AA:9 ������������������������������������������� | ����� | ���� |  |  |
+"
+93,"What was the value of Number of active software licenses of Rapid7 at the end of the period listed in annual report? If data is not available, return 'N/A'.",Rapid7,99cd0edaf5bfb233e5f46ee55af837de0b725274,91,2055,0.2993883490562439,"�&� �72&. �37,216
+|  | (:3D7E | ,7;9:F76 �H7D397 �J7D5;E7 %D;57 | ,7;9:F76 �H7D397 '7?3;@;@9 �A@FD35FG3> !;87 �;@ K73DE� | �99D793F7 �@FD;@E;5 +3>G7 �;@ F:AGE3@6E� |
+| - | - | - | - | - |
+| )JIHI6C9>C< 6H D; �:8:B7:G ��� ���� ������������� | ��������� | � ����� |  | � ������� |
+| !G6CI:9 ������������������������������������������������������������� | T | T |  |  |
+| �M:G8>H:9 ���������������������������������������������������������� | ��������� | ���� |  | � ������ |
+| DG;:>I:9�86C8:AA:9 ������������������������������������������� | �������� | ����� |  |  |
+"
+100,"What was the Gross margin (%) for Ritchie Bros. Auctioneers Incorporated according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",Ritchie Bros. Auctioneers Incorporated,78c71282723c2d66216cbba13183d19349d302b8,46,200,0.4835076332092285,"Results of Operations
+| (in U.S. dollars $000's, except EPS and percentages) | Year ended December 31, - 2022 | Year ended December 31, - 2021 | Year ended December 31, - 2020 | Year ended December 31, - % Change - 2022 over 2021 | Year ended December 31, - % Change - 2021 over 2020 |
+| - | - | - | - | - | - |
+| Inventory rate | 10.9 % | 10.3 % | 9.4 % | 60 bps | 90 bps |
+| Service GTV as a % of total GTV - Mix | 88.7 % | 91.0 % | 90.7 % | (230)bps | 30 bps |
+| Inventory sales revenue as a % of total GTV - Mix | 11.3 % | 9.0 % | 9.3 % | 230 bps | (30)bps |
+Certain amounts in the prior period have been reclassified from selling, general and administrative expenses to costs of services, refer to note 2(a) of our consolidated financial statements."
+100,"What was the Gross margin (%) for Ritchie Bros. Auctioneers Incorporated according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",Ritchie Bros. Auctioneers Incorporated,78c71282723c2d66216cbba13183d19349d302b8,46,199,0.4545974135398865,"Results of Operations
+| (in U.S. dollars $000's, except EPS and percentages) | Year ended December 31, - 2022 | Year ended December 31, - 2021 | Year ended December 31, - 2020 | Year ended December 31, - % Change - 2022 over 2021 | Year ended December 31, - % Change - 2021 over 2020 |
+| - | - | - | - | - | - |
+| Service GTV | 5,342,664 | 5,034,719 | 4,905,554 | 6 % | 3 % |
+| Service revenue as a % of total GTV | 17.4 % | 16.6 % | 16.1 % | 80 bps | 50 bps |
+| Inventory GTV | 683,225 | 499,212 | 505,664 | 37 % | (1)% |
+| Inventory return | $ 74,651 | $ 51,291 | $ 47,371 | 46 % | 8 % |
+"
+100,"What was the Gross margin (%) for Ritchie Bros. Auctioneers Incorporated according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",Ritchie Bros. Auctioneers Incorporated,78c71282723c2d66216cbba13183d19349d302b8,51,234,0.43067634105682373,"Auctions and Marketplaces Segment
+| (in U.S. dollars $000's, except percentages) | Year ended December 31, - 2022 | Year ended December 31, | Year ended December 31, - 2021 | Year ended December 31, - 2022 2020 2021 | Year ended December 31, - % Change - over | Year ended December 31, - % Change - 2021 over 2020 |
+| - | - | - | - | - | - | - |
+| A&M segment profit | $ 355,493 |  | $ 310,634 $ | 306,542 | 14 % | 1 % |
+| Total GTV | 6,025,889 |  | 5,533,931 | 5,411,218 | 9 % | 2 % |
+| A&M service revenue as a % of total GTV- Rate | 14.1 % |  | 13.8 % | 13.8 % | 30 bps | - bps |"
+100,"What was the Gross margin (%) for Ritchie Bros. Auctioneers Incorporated according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",Ritchie Bros. Auctioneers Incorporated,78c71282723c2d66216cbba13183d19349d302b8,46,198,0.42034584283828735,"Results of Operations
+| (in U.S. dollars $000's, except EPS and percentages) | Year ended December 31, - 2022 | Year ended December 31, - 2021 | Year ended December 31, - 2020 | Year ended December 31, - % Change - 2022 over 2021 | Year ended December 31, - % Change - 2021 over 2020 |
+| - | - | - | - | - | - |
+| Diluted earnings per share attributable to stockholders | $ 2.86 | $ 1.36 | $ 1.54 | 110 % | (12)% |
+| Diluted adjusted earnings per share attributable to stockholders | $ 2.41 | $ 1.94 | $ 1.89 | 24 % | 3 % |
+| Effective tax rate | 21.2 % | 26.0 % | 27.8 % | (480)bps | (180)bps |
+| Total GTV | 6,025,889 | 5,533,931 | 5,411,218 | 9 % | 2 % |
+"
+100,"What was the Gross margin (%) for Ritchie Bros. Auctioneers Incorporated according to the annual report (within the last period or at the end of the last period)? If data is not available, return 'N/A'.",Ritchie Bros. Auctioneers Incorporated,78c71282723c2d66216cbba13183d19349d302b8,50,228,0.4124457836151123,"Segment Performance
+| (in U.S. dollars $000's) | Year ended December 31, 2022 - A&M | Year ended December 31, 2022 - Other | Year ended December 31, 2022 - Consolidated | Year ended December 31, 2021 - A&M | Year ended December 31, 2021 - Other | Year ended December 31, 2021 - Consolidated | Year ended December 31, 2020 - A&M | Year ended December 31, 2020 - Other | Year ended December 31, 2020 - Consolidated |
+| - | - | - | - | - | - | - | - | - | - |
+| Selling, general and administrative | 466,251 | 73,682 | 539,933 | 406,360 | 49,843 | 456,203 | 382,254 | 28,037 | 410,291 |
+"
