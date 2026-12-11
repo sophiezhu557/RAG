@@ -14,7 +14,7 @@ from docling.datamodel.base_models import DocumentStream
 from storage import list_files, read_file, save_json 
 
 PDF_DIR =  Path(__file__).resolve().parent / "PDFs/"
-_n = 70 # parse how many PDFs this time
+_n = 20 # parse how many PDFs this time
 OUTPUT_DIR = "databases_qwen/chunked_reports/"
 
 
