@@ -4,39 +4,31 @@ import re
 import time
 from pathlib import Path
 from decimal import Decimal
-
 import pandas as pd
-
 from ragas import EvaluationDataset, evaluate
 from ragas.metrics import (
     FactualCorrectness,
     Faithfulness,
     LLMContextRecall,
-    LLMContextPrecisionWithReference,
-)
+    LLMContextPrecisionWithReference)
 from ragas.llms import LangchainLLMWrapper
 from langchain_openai import ChatOpenAI
-
 from main import available_sha1s, run_rag
 
 
 # ==================================================
 # 1. Configuration
 # ==================================================
-
 EVAL_DIR = Path(__file__).resolve().parent / "evaluation"
-
 DATASET = "challenge"  # "basic" or "challenge"
 TEST_LIMIT = None      # Set to 5 for initial testing
-
 BASIC_QUESTION_FILE = EVAL_DIR / "test_questions.json"
 CHALLENGE_QUESTION_FILE = EVAL_DIR / "questions.json"
 ANSWER_FILE = EVAL_DIR / "answers_groud_truth.json"
 DATASET = "challenge"
 TEST_LIMIT = None
-
 RETRIEVAL_METHOD = "hybrid"
-USE_QUERY_REWRITE = False
+USE_QUERY_REWRITE = True
 
 
 results_dir = EVAL_DIR / "results"
@@ -51,29 +43,21 @@ retrieved_chunks_path = (results_dir /f"retrieved_chunks_{experiment_name}.csv")
 # ==================================================
 # 2. Load and standardize evaluation dataset
 # ==================================================
-
 def load_questions():
-
     if DATASET == "basic":
-
-        questions = json.loads(
-            BASIC_QUESTION_FILE.read_text(encoding="utf-8")
-        )
+        questions = json.loads(BASIC_QUESTION_FILE.read_text(encoding="utf-8"))
 
         for item in questions:
-
             sha1 = Path(item["pdf"]).stem
 
             item["kind"] = None
             item["expected_sha1s"] = [sha1]
-
             item["references"] = [
                 {
                     "pdf_sha1": sha1,
                     "page_index": item["page"] - 1,
                 }
             ] if item.get("page") is not None else []
-
         return questions
 
     # Challenge dataset
