@@ -203,7 +203,7 @@ if __name__ == "__main__":
 
     result = run_rag(
         question,
-        retrieval_method="keyword",
+        retrieval_method="bm25",
         use_query_rewrite=False
     )
 

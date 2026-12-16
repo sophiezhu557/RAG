@@ -10,13 +10,29 @@ from huggingface_hub import HfApi
 
 load_dotenv()
 
-HF_BUCKET = os.environ.get("HF_BUCKET")
 
 client = HfApi(
     endpoint="https://huggingface.co",
     token=os.environ.get("HF_TOKEN")
 )
 
+HF_BUCKET = os.environ.get("HF_BUCKET")
+EDITS_DIR = "databases_qwen/edits/"
+
+def edits_key(sha1):
+    return f"{EDITS_DIR}{sha1}.json"
+
+def load_edits(sha1):
+    key = edits_key(sha1)
+    if key not in list_files("databases_qwen/"):
+        return {}
+    return load_json(key)
+
+def save_edits(sha1, edits):
+    key = edits_key(sha1)
+    save_json(key, edits)
+
+    
 def list_files(prefix=""): # glob()
     files = [
         item.path

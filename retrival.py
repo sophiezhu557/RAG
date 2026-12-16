@@ -2,11 +2,12 @@ from pathlib import Path
 from dotenv import load_dotenv
 from sentence_transformers import SentenceTransformer
 from schemas import DocumentChunk, RetrievedChunk
-from storage import list_files, load_faiss, load_json
+from storage import list_files, load_faiss, load_json, load_edits
 from time import perf_counter
 from concurrent.futures import ThreadPoolExecutor #用于并行加载vectors
 import re
 from rank_bm25 import BM25Okapi
+import faiss
 
 
 load_dotenv()
@@ -15,6 +16,7 @@ model = SentenceTransformer("Qwen/Qwen3-Embedding-0.6B")
 
 JSON_DIR = "databases_qwen/chunked_reports/"
 FAISS_DIR = "databases_qwen/vector_dbs/"
+
 
 def get_available_sha1s():
     faiss_sha1s = {
@@ -31,7 +33,7 @@ def get_available_sha1s():
     return available_sha1s
     
 
-def load_database(sha1):
+def load_base_database(sha1):
     print(f"Cache miss: {sha1}")
 
     start = perf_counter()
@@ -68,6 +70,17 @@ def load_database(sha1):
         "index": index,
         "chunks": chunks
     }
+
+
+def load_database(sha1):
+    database = load_base_database(sha1)
+    edits = load_edits(sha1)
+    updated_database = apply_edits(
+        database,
+        edits
+    )
+    updated_database["edits"] = edits
+    return updated_database
 
 
 def load_required_databases(indexed_companies, databases, max_workers=4):
@@ -171,7 +184,7 @@ def retrieve(
     top_k=5,
     method = "dense"):
 
-    if method not in {"dense", "keyword", "bm25", "hybrid"}:
+    if method not in {"dense", "bm25", "hybrid"}:
         raise ValueError(f"Unsupported method: {method}")
 
     selected_chunks = {}
@@ -193,7 +206,7 @@ def retrieve(
                 index,
                 top_k)
             
-        elif method == "keyword":
+        elif method == "bm25":
             results = bm25_search(
                 query,
                 databases[file_sha1],
@@ -229,6 +242,39 @@ def retrieve(
             )
             selected_chunks[company_name].append(selected_chunk)
     return selected_chunks       
+
+
+def embed_chunk(text):
+    embedding = model.encode_document(
+        [text],
+        normalize_embeddings=True,
+        convert_to_numpy=True,
+        show_progress_bar=True
+    )
+    return embedding[0]
+
+
+def apply_edits(database, edits):
+    if not edits:
+        return database
+
+    old_index = database["index"]
+    chunks = database["chunks"].copy()
+    vectors = old_index.reconstruct_n(0, old_index.ntotal)
+
+    for position, chunk in enumerate(chunks):
+        edit = edits.get(str(chunk.id))
+        if edit is None:
+            continue
+        # 更新json文本
+        chunks[position] = chunk.model_copy(
+            update={"text": edit["text"]}
+        )
+        # 更新faiss向量
+        vectors[position] = edit["vector"]
+    new_index = faiss.IndexFlatIP(old_index.d)
+    new_index.add(vectors)
+    return {"index": new_index,"chunks": chunks}
 
 
 if __name__ == "__main__":

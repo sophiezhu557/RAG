@@ -26,7 +26,17 @@ RAGStatus = Literal["Success",
                     "MissingIndex"]
 
 class RAGRequest(BaseModel):
-    question: str = Field(min_length = 1)
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+
+    question: str = Field(min_length=1)
+    retrieval_method: Literal[
+        "dense",
+        "bm25",
+        "hybrid"
+    ] = "dense"
+
+    use_query_rewrite: bool = Field(default=True,strict=True)
+
 
 class DocumentChunk(BaseModel):
     model_config = ConfigDict(extra="allow")
@@ -54,4 +64,12 @@ class RAGResponse(BaseModel):
     selected_chunks: dict[str, list[RetrievedChunk]] = Field(default_factory=dict)
     rewrite_usage: TokenUsage = Field(default_factory=TokenUsage)
     generation_usage: TokenUsage = Field(default_factory=TokenUsage)
-    
+
+
+class ChunkUpdateRequest(BaseModel):
+    model_config = ConfigDict(
+        str_strip_whitespace=True,
+        extra="forbid"
+    )
+
+    text: str = Field(min_length=1)
