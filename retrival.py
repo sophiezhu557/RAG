@@ -100,7 +100,7 @@ def load_required_databases(indexed_companies, databases, max_workers=4):
             }
 
             for sha1, future in futures.items():
-                databases[sha1] = future.result()
+                databases.setdefault(sha1, future.result())
 
     print(f"Total loading time: {perf_counter() - start:.2f}s")
 
@@ -197,8 +197,9 @@ def retrieve(
         company_name = company["company_name"]
         file_sha1 = company["sha1"]
 
-        index = databases[file_sha1]["index"]
-        chunks = databases[file_sha1]["chunks"]
+        database = databases[file_sha1]
+        index = database["index"]
+        chunks = database["chunks"]
 
         if method == "dense":
             results = dense_search(
@@ -209,7 +210,7 @@ def retrieve(
         elif method == "bm25":
             results = bm25_search(
                 query,
-                databases[file_sha1],
+                database,
                 top_k
             )
 
@@ -221,7 +222,7 @@ def retrieve(
                 candidate_k)
             bm25_result = bm25_search(
                 query,
-                databases[file_sha1],
+                database,
                 candidate_k)
             results = rrf(
                 dense_result,
