@@ -39,6 +39,8 @@ class RAGState(TypedDict, total=False):
     generation_usage: TokenUsage
     retrieval_method: str
     use_query_rewrite: bool
+    top_k: int
+    retrieve_only: bool
 
 
 def query_rewritting_node(state: RAGState):
@@ -60,27 +62,37 @@ def query_rewritting_node(state: RAGState):
 
 # 2. Retrieval Node
 def retrieval_node(state: RAGState):
-    return {
-        "selected_chunks": retrieve(
+    chunks = retrieve(
                     query=state["rewritten_query"],
                     indexed_companies=state["indexed_companies"],
                     databases=databases,
-                    top_k=5,
-                    method=state.get("retrieval_method", "dense")
+                    top_k=state["top_k"],
+                    method=state["retrieval_method"]
                 )
+
+    if not any(chunks.values()):
+        return {
+            "selected_chunks": chunks,
+            "status": "NoRelevantChunks",
+            "message": "No relevant chunks were found."
+        }
+    return {
+        "selected_chunks": chunks,
+        "status": "Success"
     }
+
+
+def after_retrieval(state: RAGState):
+    if state["retrieve_only"]:
+        return END
+    if state["status"] == "NoRelevantChunks":
+        return END
+    return "generation"
 
 
 # 3. Generation Node
 def generation_node(state: RAGState):
     selected_chunks = state["selected_chunks"]
-
-    if not any(selected_chunks.values()):  # Check if all values in selected_chunks are empty
-        return {
-            "final_answer": None,
-            "status": "NoRelevantChunks",
-            "message": "No relevant chunks were found."
-        }
 
     # Call DeepSeek
     response = llm.chat.completions.create(
@@ -127,7 +139,11 @@ builder.add_node("generation", generation_node)
 
 builder.add_edge(START, "query_rewrite")
 builder.add_edge("query_rewrite", "retrieval")
-builder.add_edge("retrieval", "generation")
+builder.add_conditional_edges(
+    "retrieval",
+    after_retrieval,
+    [END, "generation"]
+)
 builder.add_edge("generation", END)
 
 app = builder.compile()
@@ -136,7 +152,10 @@ app = builder.compile()
 # ————————————————————————————————————————————————————————————————
 def run_rag(question,
             retrieval_method="dense",
-            use_query_rewrite=True):
+            use_query_rewrite=True,
+            top_k=5,
+            *,
+            retrieve_only=False):
     companies = identify_companies(question, company_mapping)
 
     if not companies:
@@ -174,7 +193,9 @@ def run_rag(question,
         "company_query_list": companies,
         "indexed_companies": indexed,
         "retrieval_method": retrieval_method,
-        "use_query_rewrite": use_query_rewrite
+        "use_query_rewrite": use_query_rewrite,
+        "top_k": top_k,
+        "retrieve_only": retrieve_only
     })
 
     message = " ".join(

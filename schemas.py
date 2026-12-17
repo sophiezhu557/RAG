@@ -1,6 +1,14 @@
 from pydantic import BaseModel, Field, ConfigDict
 from typing import Literal
 
+
+RAGStatus = Literal["Success",
+                    "NoRelevantChunks",
+                    "CompanyNotFound",
+                    "NoAnswerFound",
+                    "MissingIndex"]
+
+
 class TokenUsage(BaseModel):
     input_tokens: int | None = 0
     output_tokens: int | None = 0
@@ -18,13 +26,6 @@ class TokenUsage(BaseModel):
         )
 
 
-
-RAGStatus = Literal["Success",
-                    "NoRelevantChunks",
-                    "CompanyNotFound",
-                    "NoAnswerFound",
-                    "MissingIndex"]
-
 class RAGRequest(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
 
@@ -36,6 +37,17 @@ class RAGRequest(BaseModel):
     ] = "dense"
 
     use_query_rewrite: bool = Field(default=True,strict=True)
+
+    top_k: int = Field(
+        default=5,
+        ge=1,
+        le=20,
+        strict=True
+    )
+
+
+class RetrieveRequest(RAGRequest):
+    use_query_rewrite: bool = Field(default=False, strict=True)
 
 
 class DocumentChunk(BaseModel):

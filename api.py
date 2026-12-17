@@ -1,7 +1,7 @@
 from typing import Literal
 from threading import Lock
 from fastapi import FastAPI, HTTPException, Query
-from schemas import RAGRequest,RAGResponse,DocumentChunk,ChunkUpdateRequest
+from schemas import RetrieveRequest, RAGRequest,RAGResponse,DocumentChunk,ChunkUpdateRequest
 
 app = FastAPI(title = "Financial Report RAG API")
 edit_lock = Lock()
@@ -17,7 +17,18 @@ def query_rag(request: RAGRequest):
     return run_rag(
         question=request.question,
         retrieval_method=request.retrieval_method,
-        use_query_rewrite=request.use_query_rewrite
+        use_query_rewrite=request.use_query_rewrite,
+        top_k=request.top_k,
+        retrieve_only=True
+    )
+
+
+@app.post("/rag/retrieve",response_model=RAGResponse)
+def retrieve_rag(request: RetrieveRequest):
+    from main import run_rag
+    return run_rag(
+        **request.model_dump(),
+        retrieve_only=True
     )
 
 
