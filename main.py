@@ -41,6 +41,7 @@ class RAGState(TypedDict, total=False):
     use_query_rewrite: bool
     top_k: int
     retrieve_only: bool
+    expand_context: bool
 
 
 def query_rewritting_node(state: RAGState):
@@ -67,7 +68,8 @@ def retrieval_node(state: RAGState):
                     indexed_companies=state["indexed_companies"],
                     databases=databases,
                     top_k=state["top_k"],
-                    method=state["retrieval_method"]
+                    method=state["retrieval_method"],
+                    expand_context=state["expand_context"]
                 )
 
     if not any(chunks.values()):
@@ -155,7 +157,8 @@ def run_rag(question,
             use_query_rewrite=True,
             top_k=5,
             *,
-            retrieve_only=False):
+            retrieve_only=False,
+            expand_context=False):
     companies = identify_companies(question, company_mapping)
 
     if not companies:
@@ -195,7 +198,8 @@ def run_rag(question,
         "retrieval_method": retrieval_method,
         "use_query_rewrite": use_query_rewrite,
         "top_k": top_k,
-        "retrieve_only": retrieve_only
+        "retrieve_only": retrieve_only,
+        "expand_context": expand_context
     })
 
     message = " ".join(
@@ -238,5 +242,6 @@ if __name__ == "__main__":
 
         for chunk in chunks:
             print(f"Page: {chunk.page}")
-            print(f"Score: {chunk.score:.4f}")
+            print(f"Score: {chunk.score}")
+            print(f"Expanded from: {chunk.expanded_from}")
             print(chunk.text[:300])

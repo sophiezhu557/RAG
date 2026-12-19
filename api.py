@@ -15,11 +15,7 @@ def health():
 def query_rag(request: RAGRequest):
     from main import run_rag
     return run_rag(
-        question=request.question,
-        retrieval_method=request.retrieval_method,
-        use_query_rewrite=request.use_query_rewrite,
-        top_k=request.top_k,
-        retrieve_only=True
+        **request.model_dump()
     )
 
 
@@ -98,7 +94,7 @@ def search_chunks(sha1: str,
             continue
         if end and chunk.page > end:
             continue
-        if chunk_type and getattr(chunk, "type", None) != chunk_type:
+        if chunk_type and chunk.type != chunk_type:
             continue
         if keyword and keyword.casefold() not in chunk.text.casefold():
             continue

@@ -176,13 +176,62 @@ def rrf(dense_results, bm25_results, top_k=5, k=60):
     return results[:top_k]
 
 
+def expand_neighbors(results, chunks):
+    scores = {idx: score for idx, score in results if idx >= 0}
+    seen = set()
+    expanded = []
+
+    for idx in scores:
+        if idx <0:
+            continue
+        center = chunks[idx]
+
+        # for table chunks:
+        table_refs = set(center.metadata.table_refs)
+
+        if table_refs: # expand the whole table
+            positions = []
+            for pos, chunk in enumerate(chunks):
+                candidate_refs = chunk.metadata.table_refs
+                if table_refs.intersection(candidate_refs):
+                    positions.append(pos)
+
+        else: # simple expand Previous, current and next chunk
+            positions = range(max(0, idx - 1), min(len(chunks), idx + 2))
+
+        for pos in positions:
+            # Remove duplicates
+            if pos in seen:
+                continue
+
+            neighbor = chunks[pos]
+
+            if not table_refs and pos != idx:
+                if pos in scores:
+                    continue
+                if neighbor.page != center.page:
+                    continue
+
+                h1 = center.heading
+                h2 = neighbor.heading
+
+                if h1 and h2 and h1 != h2:
+                    continue
+
+            source_id = (None if pos in scores else center.id)
+            expanded.append((pos, scores.get(pos), source_id))
+            seen.add(pos)
+    return expanded
+
+
 # 3. Vector search and parent page retrieval
 def retrieve(
     query,
     indexed_companies,
     databases,
     top_k=5,
-    method = "dense"):
+    method = "dense",
+    expand_context=False):
 
     if method not in {"dense", "bm25", "hybrid"}:
         raise ValueError(f"Unsupported method: {method}")
@@ -229,17 +278,24 @@ def retrieve(
                 bm25_result,
                 top_k=top_k)
 
+        
+        if expand_context:
+            items = expand_neighbors(results, chunks)
+        else:
+            items = [(idx, score, None)
+                for idx, score in results
+                if idx >= 0]
+            
         selected_chunks.setdefault(company_name, [])
-        for idx, score in results:
-            if idx == -1:
-                continue
-            chunk = chunks[int(idx)]
+        for idx, score, source_id in items:
+            chunk = chunks[idx]
             selected_chunk = RetrievedChunk(
                 sha1 = file_sha1,
                 page = chunk.page,
                 text = chunk.text,
                 id = chunk.id,
-                score = float(score)
+                score = score,
+                expanded_from=source_id
             )
             selected_chunks[company_name].append(selected_chunk)
     return selected_chunks       
@@ -316,8 +372,6 @@ if __name__ == "__main__":
             print(f"Company: {company_name}")
 
             for chunk in chunks:
-                print(
-                    f"Page: {chunk.page}, "
-                    f"Score: {chunk.score:.4f}"
-                )
+                print(f"Score: {chunk.score}")
+                print(f"Expanded from: {chunk.expanded_from}")
                 print(chunk.text[:300])

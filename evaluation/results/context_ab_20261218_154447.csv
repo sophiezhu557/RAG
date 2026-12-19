@@ -1,0 +1,7 @@
+﻿id,group,chunk_ids,reference,answer,status,input_tokens,seconds
+35,A,"[73, 82, 85, 74, 83]",250000,N/A,Success,1071,0.59
+35,B,"[73, 81, 82, 85, 86, 74, 83, 84]",250000,"USD 250,000",Success,1776,0.32
+37,A,"[81, 122, 255, 121, 286]",214000000,Cash flow from operations: £224m (2022),Success,1440,0.41
+37,B,"[80, 81, 82, 122, 123, 255, 256, 121, 286, 287]",214000000,£214m,Success,2521,0.52
+79,A,"[382, 430, 403, 173, 108]","Executive Vice President Commercial; Executive Vice President, BioPak business area; Executive Vice President Strategic Development, IT and Communication",EVP Commercial (divided into two positions from January to September 2022),Success,1055,0.51
+79,B,"[381, 382, 383, 430, 403, 404, 173, 108]","Executive Vice President Commercial; Executive Vice President, BioPak business area; Executive Vice President Strategic Development, IT and Communication","EVP Commercial; EVP BioPak business area; EVP Duni business area; Senior Advisor to the CEO; EVP Strategic Development, IT and Communication",Success,1518,0.57

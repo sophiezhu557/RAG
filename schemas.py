@@ -1,6 +1,6 @@
 from pydantic import BaseModel, Field, ConfigDict
 from typing import Literal
-
+from pydantic import AliasChoices
 
 RAGStatus = Literal["Success",
                     "NoRelevantChunks",
@@ -44,27 +44,48 @@ class RAGRequest(BaseModel):
         le=20,
         strict=True
     )
+    expand_context: bool = Field(default=False, strict=True)
 
 
 class RetrieveRequest(RAGRequest):
     use_query_rewrite: bool = Field(default=False, strict=True)
 
 
-class DocumentChunk(BaseModel):
-    model_config = ConfigDict(extra="allow")
+class ChunkMetadata(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    table_refs: list[str] = Field(default_factory=list)
+    pages: list[int] = Field(default_factory=list)
+    source_types: list[str] = Field(default_factory=list)
 
+
+class DocumentChunk(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    sha1: str | None = Field(
+            default=None,
+            pattern=r"^[0-9a-f]{40}$")
     id: int
     text: str = Field(min_length=1)
-    page: int
-    metadata: dict = Field(default_factory=dict)
+    page: int = Field(ge=1)
+    type: Literal["table", "content"]
+    heading: list[str] = Field(
+        default_factory=list,
+        validation_alias=AliasChoices(
+            "heading",
+            "headings"
+        )
+    )
+    metadata: ChunkMetadata = Field(default_factory=ChunkMetadata)
 
 
 class RetrievedChunk(BaseModel):
-    sha1: str
+    sha1: str | None = Field(
+        default=None,
+        pattern=r"^[0-9a-f]{40}$")
     page: int | None
     text: str
     id: int
-    score: float
+    score: float | None
+    expanded_from: int | None = None
 
 class RAGResponse(BaseModel):
     status: RAGStatus
